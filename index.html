@@ -81,9 +81,9 @@
           <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
           <span class="tb-label" data-i18n="tb.clear">Clear</span>
         </button>
-        <button class="toolbar-btn" id="moreBtn" type="button" data-t-aria-label="tb.tools" data-t-title="tb.tools" aria-label="Tools" title="Tools" aria-haspopup="dialog" aria-expanded="false">
-          <svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-          <span class="tb-label" data-i18n="tb.tools">Tools</span>
+        <button class="toolbar-btn" id="toolbarSettingsBtn" type="button" data-t-aria-label="settings.title" data-t-title="settings.title" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          <span class="tb-label" data-i18n="settings.title">Settings</span>
         </button>
         <input type="file" id="fileInput" accept=".json,application/json" hidden>
       </div>
@@ -131,8 +131,8 @@
           <button type="button" class="disc-clear hidden" id="discClear" data-t-aria-label="disc.clear" aria-label="Clear">×</button>
         </div>
         <div class="disc-chips hidden" id="discoverRecent"></div>
-        <div class="disc-chips" id="discoverOrigin"></div>
-        <div class="disc-chips" id="discoverChips"></div>
+        <div class="segmented disc-origin" id="discoverOrigin"></div>
+        <button type="button" class="disc-genre-btn" id="discGenreBtn"><span data-i18n="disc.genres">Genres</span><span aria-hidden="true">▾</span></button>
       </div>
       <div class="segmented disc-modes">
         <button type="button" id="discModePop" class="active" data-i18n="disc.popular">Most popular</button>
@@ -153,26 +153,19 @@
           </div>
           <button class="btn cal-infobtn" id="calInfoBtn" type="button" data-t-aria-label="cal.info" aria-label="Source and notes" aria-expanded="false">ⓘ</button>
         </div>
-        <div class="cal-month-nav">
+        <div class="cal-info-box hidden" id="calInfo"></div>
+        <div class="cal-month-row">
           <button class="btn cal-month-arrow" id="calMonthPrev" type="button" data-t-aria-label="cal.monthprev" aria-label="Previous month">‹</button>
           <strong id="calMonthLabel"></strong>
           <button class="btn cal-month-arrow" id="calMonthNext" type="button" data-t-aria-label="cal.monthnext" aria-label="Next month">›</button>
+          <button class="cal-todaylink" id="calToday" type="button" data-i18n="cal.today">Today</button>
         </div>
-        <div class="cal-info-box hidden" id="calInfo"></div>
-        <div class="cal-days-panel">
-          <div class="cal-days-panel-head">
-            <div class="cal-strip-heading" data-i18n="cal.selectday">Choose a day</div>
-            <div class="cal-week-controls">
-              <span class="cal-week" id="calWeekLabel"></span>
-              <div class="cal-nav">
-                <button class="btn cal-arrow" id="calPrev" type="button" data-t-aria-label="cal.prev" aria-label="Previous week">‹</button>
-                <button class="btn cal-arrow" id="calNext" type="button" data-t-aria-label="cal.next" aria-label="Next week">›</button>
-                <button class="btn btn-secondary cal-todaybtn" id="calToday" type="button" data-i18n="cal.today">Today</button>
-              </div>
-            </div>
-          </div>
+        <div class="cal-weekbar">
+          <button class="cal-wk-arrow" id="calPrev" type="button" data-t-aria-label="cal.prev" aria-label="Previous week">‹</button>
           <div class="cal-strip" id="calStrip"></div>
+          <button class="cal-wk-arrow" id="calNext" type="button" data-t-aria-label="cal.next" aria-label="Next week">›</button>
         </div>
+        <div class="cal-week" id="calWeekLabel"></div>
         <div class="search-meta" id="calStatus" style="margin:0 2px;min-height:0"></div>
       </div>
       <div id="calList" class="cal-agenda-list"></div>
@@ -517,6 +510,14 @@
 </aside>
 
 <button class="fab hidden" id="jumpFab" type="button" data-t-aria-label="jump.title" data-t-title="jump.title" aria-label="Go to a tier" title="Go to a tier">⇅</button>
+
+<div class="overlay" id="genreOverlay" role="dialog" aria-modal="true">
+ <div class="modal genre-sheet">
+  <h3 data-i18n="disc.genres.title">Choose a genre</h3>
+  <div class="genre-grid" id="genreGrid"></div>
+  <div class="modal-actions"><button class="btn btn-quiet" id="genreClose" type="button" data-i18n="close">Close</button></div>
+ </div>
+</div>
 
 <div class="overlay" id="discoverOverlay" role="dialog" aria-modal="true">
  <div class="modal">

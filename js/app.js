@@ -114,6 +114,10 @@ const L = {
 'sd.shortcuts':[`Keys and gestures`,`Tasti e gesti`,`Teclas y gestos`,`Teclas e gestos`,`キーとジェスチャー`],
 'set.search.ph':[`Search settings`,`Cerca nelle impostazioni`,`Buscar en ajustes`,`Pesquisar nas definições`,`設定を検索`],
 'set.search.none':[`No settings found.`,`Nessuna impostazione trovata.`,`No se encontraron ajustes.`,`Nenhuma definição encontrada.`,`設定が見つかりません。`],
+'disc.genres':[`Genres`,`Generi`,`Géneros`,`Géneros`,`ジャンル`],
+'disc.genres.title':[`Choose a genre`,`Scegli un genere`,`Elige un género`,`Escolhe um género`,`ジャンルを選ぶ`],
+'rev.rest':[`Translate the rest`,`Traduci il resto`,`Traducir el resto`,`Traduzir o resto`,`残りを翻訳`],
+'rev.quota':[`Daily free translation limit reached. Try again tomorrow.`,`Limite giornaliero gratuito di traduzioni raggiunto. Riprova domani.`,`Se alcanzó el límite diario gratuito de traducciones. Inténtalo mañana.`,`Limite diário gratuito de traduções atingido. Tenta amanhã.`,`本日の無料翻訳の上限に達しました。明日もう一度お試しください。`],
 'set.look':[`Appearance`,`Aspetto`,`Apariencia`,`Aparência`,`外観`],
 'set.tools':[`Tools`,`Strumenti`,`Herramientas`,`Ferramentas`,`ツール`],
 'set.data':[`Data`,`Dati`,`Datos`,`Dados`,`データ`],
@@ -441,10 +445,10 @@ const L = {
 'prof.g.library':[`Library`,`Libreria`,`Biblioteca`,`Biblioteca`,`ライブラリ`],
 'prof.g.links':[`Ranking and library links`,`Collegamenti classifica e libreria`,`Vínculos entre clasificación y biblioteca`,`Ligações entre ranking e biblioteca`,`ランキングとライブラリの連携`],
 'disc.origin.all':[`All`,`Tutti`,`Todos`,`Todos`,`すべて`],
-'disc.origin.JP':[`Japan · anime`,`Giappone · anime`,`Japón · anime`,`Japão · anime`,`日本・アニメ`],
-'disc.origin.CN':[`China · donghua`,`Cina · donghua`,`China · donghua`,`China · donghua`,`中国・東華`],
-'disc.origin.KR':[`Korea`,`Corea`,`Corea`,`Coreia`,`韓国`],
-'disc.origin.TW':[`Taiwan`,`Taiwan`,`Taiwán`,`Taiwan`,`台湾`],
+'disc.origin.JP':[`Anime`,`Anime`,`Anime`,`Anime`,`Anime`],
+'disc.origin.CN':[`Donghua`,`Donghua`,`Donghua`,`Donghua`,`Donghua`],
+'disc.origin.KR':[`Aeni`,`Aeni`,`Aeni`,`Aeni`,`Aeni`],
+'disc.origin.TW':[`Donghua TW`,`Donghua TW`,`Donghua TW`,`Donghua TW`,`Donghua TW`],
 'disc.seeall':[`See all`,`Vedi tutti`,`Ver todos`,`Ver todos`,`すべて見る`],
 'disc.less':[`Show less`,`Mostra meno`,`Ver menos`,`Ver menos`,`閉じる`],
 'disc.clear':[`Clear search`,`Cancella ricerca`,`Borrar búsqueda`,`Limpar pesquisa`,`検索をクリア`],
@@ -485,8 +489,8 @@ const L = {
 'tour.2.x':[`Press and hold a title, then drag it onto another tier. Swipe up on a tier header to fold it. “Collapse all / Expand all” does it for every tier.`,`Tieni premuto un titolo e trascinalo su un’altra fascia. Scorri verso l’alto sull’intestazione di una fascia per comprimerla. “Comprimi tutte / Espandi tutte” lo fa per ogni fascia.`,`Mantén pulsado un título y arrástralo a otro nivel. Desliza hacia arriba en la cabecera de un nivel para contraerlo. “Contraer todos / Expandir todos” lo hace con todos los niveles.`,`Mantém premido um título e arrasta-o para outro nível. Desliza para cima no cabeçalho de um nível para o recolher. “Recolher todos / Expandir todos” faz isso a todos os níveis.`,`タイトルを長押しして、別のティアへドラッグします。ティアの見出しを上にスワイプすると閉じます。「すべて閉じる/すべて開く」で全ティアを一度に操作できます。`],
 'tour.3.t':[`Search the ranking`,`Cerca nella classifica`,`Busca en el ranking`,`Procura no ranking`,`ランキングを検索`],
 'tour.3.x':[`Type a title in the search bar: its tier opens by itself and the title is highlighted, even if the tier was folded.`,`Scrivi un titolo nella barra di ricerca: la sua fascia si apre da sola e il titolo viene evidenziato, anche se la fascia era compressa.`,`Escribe un título en la barra de búsqueda: su nivel se abre solo y el título se resalta, aunque el nivel estuviera contraído.`,`Escreve um título na barra de pesquisa: o nível abre-se sozinho e o título fica destacado, mesmo que o nível estivesse recolhido.`,`検索バーにタイトルを入力すると、そのティアが自動で開き、タイトルが強調表示されます。ティアが閉じていても同様です。`],
-'tour.4.t':[`Tools`,`Strumenti`,`Herramientas`,`Ferramentas`,`ツール`],
-'tour.4.x':[`The Tools button opens extra actions: customize the prompt text, see a plain list of titles, restore a previous state in History, or jump straight to a tier.`,`Il pulsante Strumenti apre azioni extra: personalizzare il testo del prompt, vedere l’elenco semplice dei titoli, ripristinare uno stato precedente dalla Cronologia o saltare subito a una fascia.`,`El botón Herramientas abre acciones extra: personalizar el texto del prompt, ver la lista simple de títulos, restaurar un estado anterior en el Historial o saltar directamente a un nivel.`,`O botão Ferramentas abre ações extra: personalizar o texto do prompt, ver a lista simples de títulos, restaurar um estado anterior no Histórico ou saltar diretamente para um nível.`,`ツールボタンから追加の操作が開きます。プロンプトの編集、タイトルだけの一覧表示、履歴からの復元、ティアへの直接ジャンプができます。`],
+'tour.4.t':[`Settings`,`Impostazioni`,`Ajustes`,`Definições`,`設定`],
+'tour.4.x':[`The Settings button opens a list with language, theme, tier colors, prompt text, title list, history, calendar time zone, backup and guide. You can search inside it.`,`Il pulsante Impostazioni apre un elenco con lingua, tema, colori delle fasce, testo del prompt, elenco dei titoli, cronologia, fuso orario del calendario, backup e guida. Puoi cercare al suo interno.`,`El botón Ajustes abre una lista con idioma, tema, colores de los niveles, texto del prompt, lista de títulos, historial, zona horaria del calendario, copia de seguridad y guía. Puedes buscar dentro.`,`O botão Definições abre uma lista com idioma, tema, cores das faixas, texto do prompt, lista de títulos, histórico, fuso horário do calendário, cópia de segurança e guia. Podes pesquisar lá dentro.`,`設定ボタンから、言語、テーマ、ティアの色、プロンプト、タイトル一覧、履歴、カレンダーのタイムゾーン、バックアップ、ガイドを開けます。検索もできます。`],
 'tour.5.t':[`Library`,`Libreria`,`Biblioteca`,`Biblioteca`,`ライブラリ`],
 'tour.5.x':[`Your entries live here, independent from the ranking. Search them, filter by status or genre, and tap “New entry” to add one.`,`Qui vivono le tue schede, indipendenti dalla classifica. Cercale, filtrale per stato o genere e tocca “Nuova scheda” per aggiungerne una.`,`Aquí viven tus fichas, independientes del ranking. Búscalas, fíltralas por estado o género y toca “Nueva ficha” para añadir una.`,`Aqui vivem as tuas fichas, independentes do ranking. Procura-as, filtra por estado ou género e toca em “Nova ficha” para adicionar uma.`,`ランキングとは別に、エントリーをここで管理します。検索、ステータスやジャンルでの絞り込み、「新規エントリー」で追加ができます。`],
 'tour.6.t':[`Open an entry`,`Apri una scheda`,`Abre una ficha`,`Abre uma ficha`,`エントリーを開く`],
@@ -2126,6 +2130,7 @@ function closeDrawer() {
   $('moreBtn')?.setAttribute('aria-expanded', 'false');
   document.body.style.overflow = '';
 }
+$('toolbarSettingsBtn')?.addEventListener('click', () => showSection('settings'));
 $('moreBtn')?.addEventListener('click', () => {
   if ($('toolsDrawer')?.classList.contains('open')) closeDrawer(); else openDrawer();
 });
@@ -2283,7 +2288,7 @@ document.addEventListener('keydown', e => {
   }
   if (e.key === 'Escape') {
     if (drag) cancelDrag();
-    ['addOverlay','renameOverlay','jumpOverlay','summaryOverlay','tourOverlay','calendarSeasonOverlay','discoverOverlay'].forEach(closeOverlay);
+    ['addOverlay','renameOverlay','jumpOverlay','summaryOverlay','tourOverlay','calendarSeasonOverlay','discoverOverlay','genreOverlay'].forEach(closeOverlay);
     closeDrawer();
     renaming = null;
   }
@@ -2433,7 +2438,7 @@ $('saveProfileIdentity')?.addEventListener('click', () => {
 /* ============ TUTORIAL ============ */
 const TOUR_KEY = 'anime-ranking-tour-seen';
 const TOUR_STEPS = [
-  {section:'home'}, {section:'home'}, {section:'home'}, {section:'home'}, {section:'home', drawer:true},
+  {section:'home'}, {section:'home'}, {section:'home'}, {section:'home'}, {section:'home'},
   {section:'library'}, {section:'library'}, {section:'library'},
   {section:'discover', key:'d'}, {section:'calendar', key:8}, {section:'profile', key:9},
   {section:'settings', pane:'data', key:10}, {section:'settings', pane:'about', key:11}
@@ -2700,9 +2705,9 @@ const DISC_ORIGINS = [['', 'disc.origin.all'], ['JP', 'disc.origin.JP'], ['CN', 
 function discRecent() { try { return JSON.parse(localStorage.getItem('anime-ranking-disc-recent') || '[]').filter(x => typeof x === 'string').slice(0, 6); } catch (_) { return []; } }
 function discAddRecent(q) { try { const l = [q, ...discRecent().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6); localStorage.setItem('anime-ranking-disc-recent', JSON.stringify(l)); } catch (_) {} }
 function discRemoveRecent(q) { try { localStorage.setItem('anime-ranking-disc-recent', JSON.stringify(discRecent().filter(x => x.toLowerCase() !== String(q).toLowerCase()))); } catch (_) {} discShowRecent(); }
-async function discFetchList(mode, genre, token) {
+async function discFetchList(mode, genre, token, limit = 20) {
   const sort = mode === 'trending' ? 'TRENDING_DESC' : 'POPULARITY_DESC';
-  const q = `query{Page(perPage:20){media(type:ANIME,sort:[${sort}],format_not_in:[TV_SHORT,SPECIAL,MUSIC]${genre ? `,genre:${JSON.stringify(genre)}` : ''}${discAdultArg()}){${DISC_FIELDS}}}}`;
+  const q = `query{Page(perPage:${limit}){media(type:ANIME,sort:[${sort}],format_not_in:[TV_SHORT,SPECIAL,MUSIC]${genre ? `,genre:${JSON.stringify(genre)}` : ''}${discAdultArg()}){${DISC_FIELDS}}}}`;
   const data = await discSchedule(() => aniQuery(q), token);
   const list = data && data.Page && data.Page.media;
   if (!Array.isArray(list)) throw new Error('AniList');
@@ -2725,10 +2730,37 @@ function discCard(it, rank) {
   return btn;
 }
 function discBlockTitle(genre) { return genre || t(discMode === 'trending' ? 'disc.all.trending' : 'disc.all.popular'); }
-function discFillRow(row, list) {
+function discFillRow(row, list, block) {
   row.innerHTML = '';
   if (!list.length) { const m = document.createElement('div'); m.className = 'disc-msg'; m.textContent = t('disc.none'); row.append(m); return; }
+  const expanded = row.classList.contains('expanded');
+  if (block && !expanded) block._items = list;
   list.forEach((it, i) => row.append(discCard(it, i + 1)));
+  if (block && !expanded) {
+    const end = document.createElement('button'); end.type = 'button'; end.className = 'disc-endcard';
+    end.innerHTML = '<span class="circle" aria-hidden="true">›</span><span></span>'; end.lastChild.textContent = t('disc.seeall');
+    end.addEventListener('click', () => block.querySelector('.disc-more')?.click()); row.append(end);
+  }
+}
+async function discToggleAll(block, row, more) {
+  const genre = block.dataset.genre;
+  if (row.classList.contains('expanded')) { row.classList.remove('expanded'); more.textContent = t('disc.seeall'); if (block._items) discFillRow(row, block._items, block); return; }
+  row.classList.add('expanded'); more.textContent = t('disc.less');
+  const token = discToken, mode = discMode, key = `${mode}|${genre || '*'}|full|${uiPrefs.adultEnabled === true ? 18 : 0}|${discOrigin}`;
+  await discLoadStore();
+  const c = discStore[key];
+  if (c && Date.now() - c.savedAt < DISC_TTL) { discFillRow(row, c.items, block); return; }
+  row.innerHTML = ''; for (let i = 0; i < 12; i++) { const sk = document.createElement('div'); sk.className = 'disc-card'; sk.setAttribute('aria-hidden', 'true'); sk.innerHTML = '<div class="disc-cv disc-skel"></div><div class="disc-skel-line"></div>'; row.append(sk); }
+  try {
+    const items = await discFetchList(mode, genre, token, 50);
+    discStore[key] = {savedAt: Date.now(), items}; discSaveStore();
+    if (token === discToken && row.classList.contains('expanded')) discFillRow(row, items, block);
+  } catch (err) {
+    if (token !== discToken) return;
+    if (c) { discFillRow(row, c.items, block); return; }
+    row.classList.remove('expanded'); more.textContent = t('disc.seeall'); if (block._items) discFillRow(row, block._items, block);
+    showToast(err && err.retry ? t('net.limitwait', {n:err.retry}) : t('disc.error'));
+  }
 }
 function discHideEmptyGenre(genre) { if (!genre) return; const block = [...document.querySelectorAll('.disc-block')].find(x => x.dataset.genre === genre); if (block) block.hidden = true; const chip = [...document.querySelectorAll('.disc-genre-chip')].find(x => x.dataset.genre === genre); if (chip) chip.hidden = true; }
 async function discLoadBlock(block) {
@@ -2737,15 +2769,15 @@ async function discLoadBlock(block) {
   const key = `${mode}|${genre || '*'}|${uiPrefs.adultEnabled === true ? 18 : 0}|${discOrigin}`;
   await discLoadStore();
   const c = discStore[key];
-  if (c && Date.now() - c.savedAt < DISC_TTL) { if (genre && !c.items.length) { discHideEmptyGenre(genre); return; } if (!genre) discRenderFeatured(c.items); discFillRow(row, c.items); return; }
+  if (c && Date.now() - c.savedAt < DISC_TTL) { if (genre && !c.items.length) { discHideEmptyGenre(genre); return; } if (!genre) discRenderFeatured(c.items); discFillRow(row, c.items, block); return; }
   row.innerHTML = ''; for (let i = 0; i < 7; i++) { const sk = document.createElement('div'); sk.className = 'disc-card'; sk.setAttribute('aria-hidden', 'true'); sk.innerHTML = '<div class="disc-cv disc-skel"></div><div class="disc-skel-line"></div><div class="disc-skel-line short"></div>'; row.append(sk); }
   try {
     const items = await discFetchList(mode, genre, token);
     discStore[key] = {savedAt: Date.now(), items}; discSaveStore();
-    if (token === discToken) { if (genre && !items.length) { discHideEmptyGenre(genre); return; } if (!genre) discRenderFeatured(items); discFillRow(row, items); }
+    if (token === discToken) { if (genre && !items.length) { discHideEmptyGenre(genre); return; } if (!genre) discRenderFeatured(items); discFillRow(row, items, block); }
   } catch (err) {
     if (token !== discToken || (err && err.stale)) { block.dataset.loaded = '0'; return; }
-    if (c) { discFillRow(row, c.items); return; }
+    if (c) { discFillRow(row, c.items, block); return; }
     row.innerHTML = ''; const m = document.createElement('div'); m.className = 'disc-msg';
     m.append(document.createTextNode((err && err.retry ? t('net.limitwait', {n:err.retry}) : t('disc.error')) + ' '));
     const rb = document.createElement('button'); rb.type = 'button'; rb.className = 'btn btn-secondary btn-sm'; rb.textContent = t('disc.retry');
@@ -2754,9 +2786,9 @@ async function discLoadBlock(block) {
   }
 }
 function discRenderChips() {
-  const o = $('discoverOrigin'), g = $('discoverChips');
-  if (o) { o.innerHTML = ''; DISC_ORIGINS.forEach(([code, key]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip' + (discOrigin === code ? ' active' : ''); b.textContent = t(key); b.addEventListener('click', () => { if (discOrigin === code) return; discOrigin = code; renderDiscover(); if (($('discoverSearch')?.value || '').trim()) discRunSearch(); }); o.append(b); }); }
-  if (g) { g.innerHTML = ''; DISC_GENRES.forEach((name, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small disc-genre-chip'; b.dataset.genre = name; b.style.setProperty('--genre-hue', String((i * 37 + 205) % 360)); b.textContent = name; b.addEventListener('click', () => { const el = $('discBlock' + (i + 1)); if (el && !el.hidden) { if (($('discoverSearch')?.value || '').trim()) { $('discoverSearch').value = ''; discRunSearch(); } el.scrollIntoView({behavior: scrollBehavior(), block:'start'}); } }); g.append(b); }); }
+  const o = $('discoverOrigin'), grid = $('genreGrid');
+  if (o) { o.innerHTML = ''; DISC_ORIGINS.forEach(([code, key]) => { const b = document.createElement('button'); b.type = 'button'; b.className = discOrigin === code ? 'active' : ''; b.textContent = t(key); b.addEventListener('click', () => { if (discOrigin === code) return; discOrigin = code; renderDiscover(); if (($('discoverSearch')?.value || '').trim()) discRunSearch(); }); o.append(b); }); }
+  if (grid) { grid.innerHTML = ''; DISC_GENRES.forEach((name, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'genre-tile disc-genre-chip'; b.dataset.genre = name; b.style.setProperty('--genre-hue', String((i * 37 + 205) % 360)); b.textContent = name; b.addEventListener('click', () => { closeOverlay('genreOverlay'); if (($('discoverSearch')?.value || '').trim()) { $('discoverSearch').value = ''; discRunSearch(); } setTimeout(() => { const el = $('discBlock' + (i + 1)); if (el && !el.hidden) el.scrollIntoView({behavior: scrollBehavior(), block:'start'}); }, 80); }); grid.append(b); }); }
 }
 function discStopFeatured() {
   if (discFeatureTimer) clearInterval(discFeatureTimer);
@@ -2847,7 +2879,7 @@ function renderDiscover() {
     const more = document.createElement('button'); more.type = 'button'; more.className = 'disc-more'; more.textContent = t('disc.seeall');
     head.append(h, more);
     const row = document.createElement('div'); row.className = 'disc-row';
-    more.addEventListener('click', () => { const on = row.classList.toggle('expanded'); more.textContent = t(on ? 'disc.less' : 'disc.seeall'); if (on) discLoadBlock(block); });
+    more.addEventListener('click', () => discToggleAll(block, row, more));
     block.append(head, row); rows.append(block); blocks.push(block);
   });
   if ('IntersectionObserver' in window) {
@@ -2855,6 +2887,12 @@ function renderDiscover() {
     blocks.forEach(b => discObserver.observe(b));
   } else blocks.forEach(b => discLoadBlock(b));
 }
+$('discGenreBtn')?.addEventListener('click', () => openOverlay('genreOverlay'));
+$('genreClose')?.addEventListener('click', () => closeOverlay('genreOverlay'));
+(function () {
+  const sync = () => document.body.classList.toggle('no-scroll', !!document.querySelector('#discoverOverlay.open, #genreOverlay.open'));
+  ['discoverOverlay', 'genreOverlay'].forEach(id => { const el = $(id); if (el) new MutationObserver(sync).observe(el, {attributes:true, attributeFilter:['class']}); });
+})();
 function openDiscover() { if (!$('discoverRows').children.length) renderDiscover(); }
 async function discRunSearch() {
   const q = ($('discoverSearch')?.value || '').trim(), box = $('discoverResults'), rows = $('discoverRows'), status = $('discoverStatus');
@@ -2955,18 +2993,25 @@ function splitTranslationChunks(text, max=430) {
   for (const w of words) { if (cur.length + w.length > max && cur.trim()) { chunks.push(cur); cur = ''; } cur += w; }
   if (cur.trim()) chunks.push(cur); return chunks;
 }
+const TRANS_KEY = 'anime-ranking-trans-v1';
+function transHash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length; }
+function transLoad() { try { const m = JSON.parse(localStorage.getItem(TRANS_KEY) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (_) { return {}; } }
+function transSave(map) { const keys = Object.keys(map); while (keys.length > 80) delete map[keys.shift()]; try { localStorage.setItem(TRANS_KEY, JSON.stringify(map)); } catch (_) {} }
 async function translateAniReview(text) {
   const source = String(text || '').trim(); if (!source) return source;
-  const target = uiPrefs.lang || 'en', key = target + '|' + source;
+  const target = uiPrefs.lang || 'en', key = target + '|' + transHash(source);
   if (reviewTranslationCache.has(key)) return reviewTranslationCache.get(key);
+  const saved = transLoad(); if (typeof saved[key] === 'string') { reviewTranslationCache.set(key, saved[key]); return saved[key]; }
   const chunks = splitTranslationChunks(source); const translated = [];
   for (const chunk of chunks) {
     const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunk) + '&langpair=autodetect|' + encodeURIComponent(target);
-    const res = await fetch(url, {headers:{'Accept':'application/json'}}); if (!res.ok) throw new Error('translation');
+    const res = await fetch(url, {headers:{'Accept':'application/json'}}); if (!res.ok) { const e = new Error('translation'); e.quota = res.status === 429; throw e; }
     const data = await res.json(); const value = data && data.responseData && data.responseData.translatedText;
-    if (!value || Number(data.responseStatus) >= 400) throw new Error('translation'); translated.push(value);
+    if (!value || Number(data.responseStatus) >= 400 || /MYMEMORY WARNING/i.test(value)) { const e = new Error('translation'); e.quota = Number(data && data.responseStatus) === 429 || /MYMEMORY WARNING/i.test(value || ''); throw e; }
+    translated.push(value);
   }
-  const result = translated.join(''); reviewTranslationCache.set(key, result); return result;
+  const result = translated.join(''); reviewTranslationCache.set(key, result);
+  const map = transLoad(); map[key] = result; transSave(map); return result;
 }
 function buildPlotCard(entry) {
   const card = entryCard(t('plot.title'));
@@ -3000,23 +3045,33 @@ function buildPlotCard(entry) {
       if (!nodes.length) { const n = document.createElement('div'); n.className = 'field-help'; n.textContent = t('rev.none'); revBox.append(n); }
       nodes.forEach(r => {
         const d = document.createElement('details'); d.className = 'rev-item';
-        const originalSummary = cleanAniText(r.summary) || t('rev.untitled'), originalBody = cleanAniText(r.body).slice(0, 1800);
+        const originalSummary = cleanAniText(r.summary) || t('rev.untitled'), originalBody = cleanAniText(r.body).slice(0, 3000);
         const s = document.createElement('summary'); s.textContent = originalSummary;
         const meta = document.createElement('div'); meta.className = 'rev-meta'; meta.textContent = [r.score ? `${r.score}/100` : '', r.user && r.user.name ? t('rev.by', {user:r.user.name}) : ''].filter(Boolean).join(' · ');
         const p = document.createElement('p'); p.textContent = originalBody;
         const translate = document.createElement('button'); translate.type = 'button'; translate.className = 'btn btn-quiet btn-sm rev-translate'; translate.textContent = t('rev.translate');
         const note = document.createElement('div'); note.className = 'field-help rev-translate-note'; note.textContent = t('rev.autonote');
-        let translated = false, translatedSummary = '', translatedBody = '';
+        let bodyHead = originalBody, bodyRest = '';
+        if (originalBody.length > 1500) { let i = originalBody.lastIndexOf(' ', 1500); if (i < 900) i = 1500; bodyHead = originalBody.slice(0, i); bodyRest = originalBody.slice(i); }
+        const restBtn = document.createElement('button'); restBtn.type = 'button'; restBtn.className = 'btn btn-quiet btn-sm hidden'; restBtn.textContent = t('rev.rest');
+        let translated = false, translatedSummary = '', translatedBody = '', restDone = false;
+        const paintTranslated = () => { s.textContent = translatedSummary; p.textContent = translatedBody + (bodyRest && !restDone ? ' …' : ''); restBtn.classList.toggle('hidden', !bodyRest || restDone); };
         translate.addEventListener('click', async () => {
-          if (translated) { s.textContent = originalSummary; p.textContent = originalBody; translated = false; translate.textContent = t('rev.translate'); return; }
-          translate.disabled = true; translate.textContent = t('rev.translating');
+          if (translated) { s.textContent = originalSummary; p.textContent = originalBody; translated = false; restBtn.classList.add('hidden'); translate.textContent = t('rev.translate'); return; }
+          translate.disabled = true; translate.textContent = t('rev.translating'); note.textContent = t('rev.autonote');
           try {
-            [translatedSummary, translatedBody] = await Promise.all([translateAniReview(originalSummary), translateAniReview(originalBody)]);
-            s.textContent = translatedSummary; p.textContent = translatedBody; translated = true; translate.textContent = t('rev.original');
-          } catch (_) { translate.textContent = t('rev.translatefail'); }
+            let head; [translatedSummary, head] = await Promise.all([translateAniReview(originalSummary), translateAniReview(bodyHead)]);
+            translatedBody = head; restDone = false; translated = true; paintTranslated(); translate.textContent = t('rev.original');
+          } catch (err) { translate.textContent = t('rev.translate'); note.textContent = err && err.quota ? t('rev.quota') : t('rev.translatefail'); }
           finally { translate.disabled = false; }
         });
-        d.append(s, meta, p, translate, note); revBox.append(d);
+        restBtn.addEventListener('click', async () => {
+          restBtn.disabled = true;
+          try { const more = await translateAniReview(bodyRest); translatedBody = translatedBody + more; restDone = true; paintTranslated(); }
+          catch (err) { note.textContent = err && err.quota ? t('rev.quota') : t('rev.translatefail'); }
+          finally { restBtn.disabled = false; }
+        });
+        d.append(s, meta, p, translate, restBtn, note); revBox.append(d);
       });
       rb.classList.add('hidden');
     } catch (err) { msg.textContent = err && err.retry ? t('net.limitwait', {n:err.retry}) : t('disc.error'); rb.disabled = false; }
@@ -3047,6 +3102,34 @@ function syncEditorControls() {
 }
 const _openLibraryEditorBase = openLibraryEditor;
 openLibraryEditor = function (...a) { const r = _openLibraryEditorBase.apply(this, a); syncEditorControls(); return r; };
+/* ===== 8.0: swipe between the main sections ===== */
+const SWIPE_ORDER = ['home', 'library', 'discover', 'calendar', 'profile'];
+function swipeAllowed(target) {
+  if (!SWIPE_ORDER.includes(currentSection)) return false;
+  if (document.querySelector('.overlay.open, .drawer.open')) return false;
+  if (typeof drag !== 'undefined' && drag) return false;
+  let el = target instanceof Element ? target : null;
+  if (el && el.closest('input, textarea, select, [contenteditable], .discover-featured, .cal-strip, .chip-title')) return false;
+  for (; el && el !== document.body; el = el.parentElement) {
+    if (el.scrollWidth > el.clientWidth + 2) { const ox = getComputedStyle(el).overflowX; if (ox === 'auto' || ox === 'scroll') return false; }
+  }
+  return true;
+}
+(function () {
+  let sx = 0, sy = 0, st = 0, ok = false;
+  document.addEventListener('touchstart', e => { if (e.touches.length !== 1) { ok = false; return; } const p = e.touches[0]; sx = p.clientX; sy = p.clientY; st = Date.now(); ok = swipeAllowed(e.target); }, {passive:true});
+  document.addEventListener('touchcancel', () => { ok = false; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    if (!ok) return; ok = false;
+    const p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.7 || Date.now() - st > 700) return;
+    const i = SWIPE_ORDER.indexOf(currentSection), n = i + (dx < 0 ? 1 : -1);
+    if (n < 0 || n >= SWIPE_ORDER.length) return;
+    showSection(SWIPE_ORDER[n]);
+    const sec = $(SECTION_IDS[SWIPE_ORDER[n]]);
+    if (sec) { const c = dx < 0 ? 'swipe-in-r' : 'swipe-in-l'; sec.classList.add(c); setTimeout(() => sec.classList.remove(c), 300); }
+  }, {passive:true});
+})();
 /* ============ INIT ============ */
 async function prepareGithubCleanStart() {
   if (!location.hostname.endsWith('.github.io')) return;

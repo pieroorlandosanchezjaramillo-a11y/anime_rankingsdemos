@@ -40,6 +40,8 @@ L'app usa AniList per catalogo, immagini e calendario; è quindi necessaria una 
 - Generi con accenti luminosi e sfondi coordinati; le categorie senza risultati vengono nascoste.
 - Traduzione facoltativa delle recensioni pubbliche AniList tramite MyMemory. Il testo viene inviato al servizio esterno solo quando si preme “Traduci”; è possibile tornare all'originale.
 
-## Aggiornamenti 7.9
-- Impostazioni a elenco con icone, categorie, descrizioni brevi, sottopagine e ricerca.
-- Profilo: foto a sinistra, nickname e pulsanti a destra.
+## Novità 8.0
+- Ranking: il pulsante Strumenti è sostituito da Impostazioni (il salto a una fascia resta nel pulsante ⇅).
+- Scorrimento laterale tra le sezioni (Ranking, Libreria, Scopri, Calendario, Profilo).
+- Recensioni: traduzione dei primi 1500 caratteri + "Traduci il resto"; traduzioni ricordate sul dispositivo (non nel backup).
+- Calendario riordinato; Scopri: origini Anime/Donghua/Aeni/Donghua TW, generi in una finestra, righe con "Vedi tutti" (top 50), scheda dettaglio stabile.
