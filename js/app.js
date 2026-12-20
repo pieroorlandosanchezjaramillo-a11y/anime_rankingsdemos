@@ -2,6 +2,15 @@
 'use strict';
 // order: en, it, es, pt, ja
 const L = {
+'settings.title':[`Settings`,`Impostazioni`,`Ajustes`,`Definições`,`設定`],
+'cal.monthprev':[`Previous month`,`Mese precedente`,`Mes anterior`,`Mês anterior`,`前の月`],
+'cal.monthnext':[`Next month`,`Mese successivo`,`Mes siguiente`,`Próximo mês`,`次の月`],
+'rev.translate':[`Translate`,`Traduci`,`Traducir`,`Traduzir`,`翻訳`],
+'rev.original':[`Show original`,`Mostra originale`,`Ver original`,`Mostrar original`,`原文を表示`],
+'rev.translating':[`Translating…`,`Traduzione in corso…`,`Traduciendo…`,`A traduzir…`,`翻訳中…`],
+'rev.translatefail':[`Translation unavailable. Try again later.`,`Traduzione non disponibile. Riprova più tardi.`,`Traducción no disponible. Inténtalo más tarde.`,`Tradução indisponível. Tenta novamente mais tarde.`,`翻訳できません。後でもう一度お試しください。`],
+'rev.autonote':[`Automatic translation; review text is sent to an external translation service.`,`Traduzione automatica: il testo della recensione viene inviato a un servizio di traduzione esterno.`,`Traducción automática: el texto de la reseña se envía a un servicio externo.`,`Tradução automática: o texto da crítica é enviado para um serviço externo.`,`自動翻訳です。レビュー本文は外部翻訳サービスに送信されます。`],
+'rev.remove':[`Remove search`,`Elimina ricerca`,`Eliminar búsqueda`,`Remover pesquisa`,`検索を削除`],
 'prof.nickname':[`Nickname`,`Nickname`,`Apodo`,`Alcunha`,`ニックネーム`],
 'prof.nickname.ph':[`Your nickname`,`Il tuo nickname`,`Tu apodo`,`A tua alcunha`,`ニックネーム`],
 'prof.avatar':[`Choose profile image`,`Scegli immagine profilo`,`Elegir imagen de perfil`,`Escolher imagem de perfil`,`プロフィール画像を選択`],
@@ -2424,7 +2433,7 @@ $('closeJump')?.addEventListener('click', () => closeOverlay('jumpOverlay'));
 const CAL_KEY = 'anime-ranking-calendar-v1';
 const CAL_TTL = 6 * 3600 * 1000;
 const CAL_QUERY = 'query($from:Int,$to:Int,$page:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage} airingSchedules(airingAt_greater:$from,airingAt_lesser:$to,sort:TIME){id airingAt episode media{id title{romaji english} format isAdult countryOfOrigin episodes coverImage{medium}}}}}';
-let calStart = null, calFilter = 'all', calStore = null, calItems = [], calToken = 0, calMsg = '', calSelectedDay = 0, pendingCalendarItem = null;
+let calStart = null, calFilter = 'all', calStore = null, calItems = [], calToken = 0, calMsg = '', calSelectedDay = 0, pendingCalendarItem = null, calMonthAnchor = null;
 function calZone() { const z = uiPrefs.calendarZone || 'device'; return z === 'device' ? undefined : z; }
 function calParts(date, includeTime = false) {
   const options = {year:'numeric', month:'2-digit', day:'2-digit'};
@@ -2483,7 +2492,8 @@ async function calLoad(force) {
   } catch (err) { if (token !== calToken) return; calMsg = cached ? t('cal.offline') : (err && err.retry ? t('net.limitwait',{n:err.retry}) : t('cal.error')); renderCalendar(); }
 }
 function openCalendar() {
-  if (!calStart) { calStart = calMonday(calDateFromEpoch(Date.now())); calSelectedDay = Math.floor((calDateFromEpoch(Date.now()) - calStart) / 86400000); }
+  if (!calStart) { const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); }
+  if (!calMonthAnchor) { const today = calDateFromEpoch(Date.now()); calMonthAnchor = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1)); }
   calLoad(false);
 }
 function calMineSet() {
@@ -2497,6 +2507,8 @@ function renderCalendar() {
   const list = $('calList'), strip = $('calStrip'); if (!list || !strip || !calStart) return;
   const loc = locTag(), dateFmt = d => d.toLocaleDateString(loc, {day:'numeric', month:'short', timeZone:'UTC'});
   $('calWeekLabel').textContent = `${dateFmt(calStart)} – ${dateFmt(calAddDays(calStart, 6))}`;
+  if (!calMonthAnchor) calMonthAnchor = new Date(Date.UTC(calStart.getUTCFullYear(), calStart.getUTCMonth(), 1));
+  const monthLabel = $('calMonthLabel'); if (monthLabel) monthLabel.textContent = calMonthAnchor.toLocaleDateString(loc, {month:'long', year:'numeric', timeZone:'UTC'});
   $('calAll')?.classList.toggle('active', calFilter === 'all'); $('calMine')?.classList.toggle('active', calFilter === 'mine');
   const mine = calMineSet(), mineName = it => [it.en, it.ro].find(n => n && mine.has(looseKey(n))) || '';
   let items = calItems.filter(it => it.fmt !== 'TV_SHORT').sort((a,b) => a.at - b.at || a.id - b.id); if (calFilter === 'mine') items = items.filter(it => mineName(it));
@@ -2559,14 +2571,16 @@ $('calendarSeasonConfirm')?.addEventListener('click', async () => {
     closeOverlay('calendarSeasonOverlay'); pendingCalendarItem = null; renderLibrary(); openEntryView(parent); showToast(t('cal.link.done',{title:parent.title}));
   } finally { btn.disabled = false; }
 });
-$('calPrev')?.addEventListener('click', () => { calStart = calAddDays(calStart || calMonday(calDateFromEpoch(Date.now())), -7); calSelectedDay = 0; calLoad(false); });
-$('calNext')?.addEventListener('click', () => { calStart = calAddDays(calStart || calMonday(calDateFromEpoch(Date.now())), 7); calSelectedDay = 0; calLoad(false); });
-$('calToday')?.addEventListener('click', () => { const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); calLoad(true); });
+$('calPrev')?.addEventListener('click', () => { calStart = calAddDays(calStart || calMonday(calDateFromEpoch(Date.now())), -7); calSelectedDay = 0; calMonthAnchor = new Date(Date.UTC(calStart.getUTCFullYear(), calStart.getUTCMonth(), 1)); calLoad(false); });
+$('calNext')?.addEventListener('click', () => { calStart = calAddDays(calStart || calMonday(calDateFromEpoch(Date.now())), 7); calSelectedDay = 0; calMonthAnchor = new Date(Date.UTC(calStart.getUTCFullYear(), calStart.getUTCMonth(), 1)); calLoad(false); });
+$('calMonthPrev')?.addEventListener('click', () => { const base = calMonthAnchor || new Date(); calMonthAnchor = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth()-1, 1)); calStart = calMonday(calMonthAnchor); calSelectedDay = 0; calLoad(false); });
+$('calMonthNext')?.addEventListener('click', () => { const base = calMonthAnchor || new Date(); calMonthAnchor = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth()+1, 1)); calStart = calMonday(calMonthAnchor); calSelectedDay = 0; calLoad(false); });
+$('calToday')?.addEventListener('click', () => { const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); calMonthAnchor = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1)); calLoad(true); });
 $('calAll')?.addEventListener('click', () => { calFilter = 'all'; renderCalendar(); });
 $('calInfoBtn')?.addEventListener('click', () => { const b = $('calInfo'); b.classList.toggle('hidden'); $('calInfoBtn').setAttribute('aria-expanded', String(!b.classList.contains('hidden'))); });
 $('calMine')?.addEventListener('click', () => { calFilter = 'mine'; renderCalendar(); });
 $('languageSelect')?.addEventListener('change', e => setLang(e.target.value));
-$('countrySelect')?.addEventListener('change', e => { uiPrefs.calendarZone = e.target.value || 'device'; savePrefs(); calStart = null; const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); if (currentSection === 'calendar') calLoad(true); });
+$('countrySelect')?.addEventListener('change', e => { uiPrefs.calendarZone = e.target.value || 'device'; savePrefs(); calStart = null; const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); calMonthAnchor = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1)); if (currentSection === 'calendar') calLoad(true); });
 
 /* ============ DISCOVER (7.4) ============ */
 const DISC_KEY = 'anime-ranking-discover-v1';
@@ -2610,6 +2624,7 @@ function discOwned(it) {
 const DISC_ORIGINS = [['', 'disc.origin.all'], ['JP', 'disc.origin.JP'], ['CN', 'disc.origin.CN'], ['KR', 'disc.origin.KR'], ['TW', 'disc.origin.TW']];
 function discRecent() { try { return JSON.parse(localStorage.getItem('anime-ranking-disc-recent') || '[]').filter(x => typeof x === 'string').slice(0, 6); } catch (_) { return []; } }
 function discAddRecent(q) { try { const l = [q, ...discRecent().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6); localStorage.setItem('anime-ranking-disc-recent', JSON.stringify(l)); } catch (_) {} }
+function discRemoveRecent(q) { try { localStorage.setItem('anime-ranking-disc-recent', JSON.stringify(discRecent().filter(x => x.toLowerCase() !== String(q).toLowerCase()))); } catch (_) {} discShowRecent(); }
 async function discFetchList(mode, genre, token) {
   const sort = mode === 'trending' ? 'TRENDING_DESC' : 'POPULARITY_DESC';
   const q = `query{Page(perPage:20){media(type:ANIME,sort:[${sort}],format_not_in:[TV_SHORT,SPECIAL,MUSIC]${genre ? `,genre:${JSON.stringify(genre)}` : ''}${discAdultArg()}){${DISC_FIELDS}}}}`;
@@ -2640,18 +2655,19 @@ function discFillRow(row, list) {
   if (!list.length) { const m = document.createElement('div'); m.className = 'disc-msg'; m.textContent = t('disc.none'); row.append(m); return; }
   list.forEach((it, i) => row.append(discCard(it, i + 1)));
 }
+function discHideEmptyGenre(genre) { if (!genre) return; const block = [...document.querySelectorAll('.disc-block')].find(x => x.dataset.genre === genre); if (block) block.hidden = true; const chip = [...document.querySelectorAll('.disc-genre-chip')].find(x => x.dataset.genre === genre); if (chip) chip.hidden = true; }
 async function discLoadBlock(block) {
   if (block.dataset.loaded === '1') return; block.dataset.loaded = '1';
   const genre = block.dataset.genre, row = block.querySelector('.disc-row'), mode = discMode, token = discToken;
   const key = `${mode}|${genre || '*'}|${uiPrefs.adultEnabled === true ? 18 : 0}|${discOrigin}`;
   await discLoadStore();
   const c = discStore[key];
-  if (c && Date.now() - c.savedAt < DISC_TTL) { if (!genre) discRenderFeatured(c.items); discFillRow(row, c.items); return; }
+  if (c && Date.now() - c.savedAt < DISC_TTL) { if (genre && !c.items.length) { discHideEmptyGenre(genre); return; } if (!genre) discRenderFeatured(c.items); discFillRow(row, c.items); return; }
   row.innerHTML = ''; for (let i = 0; i < 7; i++) { const sk = document.createElement('div'); sk.className = 'disc-card'; sk.setAttribute('aria-hidden', 'true'); sk.innerHTML = '<div class="disc-cv disc-skel"></div><div class="disc-skel-line"></div><div class="disc-skel-line short"></div>'; row.append(sk); }
   try {
     const items = await discFetchList(mode, genre, token);
     discStore[key] = {savedAt: Date.now(), items}; discSaveStore();
-    if (token === discToken) { if (!genre) discRenderFeatured(items); discFillRow(row, items); }
+    if (token === discToken) { if (genre && !items.length) { discHideEmptyGenre(genre); return; } if (!genre) discRenderFeatured(items); discFillRow(row, items); }
   } catch (err) {
     if (token !== discToken || (err && err.stale)) { block.dataset.loaded = '0'; return; }
     if (c) { discFillRow(row, c.items); return; }
@@ -2665,7 +2681,7 @@ async function discLoadBlock(block) {
 function discRenderChips() {
   const o = $('discoverOrigin'), g = $('discoverChips');
   if (o) { o.innerHTML = ''; DISC_ORIGINS.forEach(([code, key]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip' + (discOrigin === code ? ' active' : ''); b.textContent = t(key); b.addEventListener('click', () => { if (discOrigin === code) return; discOrigin = code; renderDiscover(); if (($('discoverSearch')?.value || '').trim()) discRunSearch(); }); o.append(b); }); }
-  if (g) { g.innerHTML = ''; DISC_GENRES.forEach((name, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small'; b.textContent = name; b.addEventListener('click', () => { const el = $('discBlock' + (i + 1)); if (el) { if (($('discoverSearch')?.value || '').trim()) { $('discoverSearch').value = ''; discRunSearch(); } el.scrollIntoView({behavior: scrollBehavior(), block:'start'}); } }); g.append(b); }); }
+  if (g) { g.innerHTML = ''; DISC_GENRES.forEach((name, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small disc-genre-chip'; b.dataset.genre = name; b.style.setProperty('--genre-hue', String((i * 37 + 205) % 360)); b.textContent = name; b.addEventListener('click', () => { const el = $('discBlock' + (i + 1)); if (el && !el.hidden) { if (($('discoverSearch')?.value || '').trim()) { $('discoverSearch').value = ''; discRunSearch(); } el.scrollIntoView({behavior: scrollBehavior(), block:'start'}); } }); g.append(b); }); }
 }
 function discStopFeatured() {
   if (discFeatureTimer) clearInterval(discFeatureTimer);
@@ -2749,7 +2765,7 @@ function renderDiscover() {
   if (discObserver) discObserver.disconnect();
   const blocks = [];
   ['', ...DISC_GENRES].forEach(g => {
-    const block = document.createElement('section'); block.className = 'disc-block'; block.dataset.genre = g;
+    const block = document.createElement('section'); block.className = 'disc-block'; block.dataset.genre = g; block.style.setProperty('--genre-hue', String((DISC_GENRES.indexOf(g) * 37 + 205) % 360));
     const head = document.createElement('div'); head.className = 'disc-head';
     block.id = 'discBlock' + (g ? DISC_GENRES.indexOf(g) + 1 : 0);
     const h = document.createElement('h3'); h.textContent = discBlockTitle(g);
@@ -2829,12 +2845,17 @@ function openDiscoverDetail(it) {
 $('discModePop')?.addEventListener('click', () => { if (discMode === 'popular') return; discMode = 'popular'; renderDiscover(); });
 $('discModeTrend')?.addEventListener('click', () => { if (discMode === 'trending') return; discMode = 'trending'; renderDiscover(); });
 $('discoverSearch')?.addEventListener('input', () => { clearTimeout(discSearchTimer); discSearchTimer = setTimeout(discRunSearch, 450); });
-$('discClear')?.addEventListener('click', () => { $('discoverSearch').value = ''; discRunSearch(); $('discoverSearch').focus(); });
+$('discClear')?.addEventListener('click', () => { $('discoverSearch').value = ''; discRunSearch(); discShowRecent(); $('discoverSearch').focus(); });
 function discShowRecent() {
   const box = $('discoverRecent'); if (!box) return; box.innerHTML = '';
   const l = ($('discoverSearch')?.value || '').trim() ? [] : discRecent();
   box.classList.toggle('hidden', !l.length);
-  l.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small'; b.textContent = '↺ ' + q; b.addEventListener('click', () => { $('discoverSearch').value = q; discRunSearch(); discShowRecent(); }); box.append(b); });
+  l.forEach(q => {
+    const item = document.createElement('span'); item.className = 'disc-recent-item';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small disc-recent-query'; b.textContent = '↺ ' + q; b.addEventListener('click', () => { $('discoverSearch').value = q; discRunSearch(); discShowRecent(); });
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'disc-recent-delete'; del.textContent = '×'; del.title = t('rev.remove'); del.setAttribute('aria-label', t('rev.remove') + ': ' + q); del.addEventListener('click', e => { e.stopPropagation(); discRemoveRecent(q); });
+    item.append(b, del); box.append(item);
+  });
 }
 $('discoverSearch')?.addEventListener('focus', discShowRecent);
 $('discoverSearch')?.addEventListener('input', discShowRecent);
@@ -2852,6 +2873,25 @@ async function resolveAniListId(entry) {
   if (!entry.synopsis) entry.synopsis = cleanAniText(best.description).slice(0, 4000);
   await saveLibrary();
   return best.id;
+}
+const reviewTranslationCache = new Map();
+function splitTranslationChunks(text, max=430) {
+  const words = String(text || '').split(/(\s+)/); const chunks = []; let cur = '';
+  for (const w of words) { if (cur.length + w.length > max && cur.trim()) { chunks.push(cur); cur = ''; } cur += w; }
+  if (cur.trim()) chunks.push(cur); return chunks;
+}
+async function translateAniReview(text) {
+  const source = String(text || '').trim(); if (!source) return source;
+  const target = uiPrefs.lang || 'en', key = target + '|' + source;
+  if (reviewTranslationCache.has(key)) return reviewTranslationCache.get(key);
+  const chunks = splitTranslationChunks(source); const translated = [];
+  for (const chunk of chunks) {
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunk) + '&langpair=autodetect|' + encodeURIComponent(target);
+    const res = await fetch(url, {headers:{'Accept':'application/json'}}); if (!res.ok) throw new Error('translation');
+    const data = await res.json(); const value = data && data.responseData && data.responseData.translatedText;
+    if (!value || Number(data.responseStatus) >= 400) throw new Error('translation'); translated.push(value);
+  }
+  const result = translated.join(''); reviewTranslationCache.set(key, result); return result;
 }
 function buildPlotCard(entry) {
   const card = entryCard(t('plot.title'));
@@ -2885,10 +2925,23 @@ function buildPlotCard(entry) {
       if (!nodes.length) { const n = document.createElement('div'); n.className = 'field-help'; n.textContent = t('rev.none'); revBox.append(n); }
       nodes.forEach(r => {
         const d = document.createElement('details'); d.className = 'rev-item';
-        const s = document.createElement('summary'); s.textContent = cleanAniText(r.summary) || t('rev.untitled');
+        const originalSummary = cleanAniText(r.summary) || t('rev.untitled'), originalBody = cleanAniText(r.body).slice(0, 1800);
+        const s = document.createElement('summary'); s.textContent = originalSummary;
         const meta = document.createElement('div'); meta.className = 'rev-meta'; meta.textContent = [r.score ? `${r.score}/100` : '', r.user && r.user.name ? t('rev.by', {user:r.user.name}) : ''].filter(Boolean).join(' · ');
-        const p = document.createElement('p'); p.textContent = cleanAniText(r.body).slice(0, 1800);
-        d.append(s, meta, p); revBox.append(d);
+        const p = document.createElement('p'); p.textContent = originalBody;
+        const translate = document.createElement('button'); translate.type = 'button'; translate.className = 'btn btn-quiet btn-sm rev-translate'; translate.textContent = t('rev.translate');
+        const note = document.createElement('div'); note.className = 'field-help rev-translate-note'; note.textContent = t('rev.autonote');
+        let translated = false, translatedSummary = '', translatedBody = '';
+        translate.addEventListener('click', async () => {
+          if (translated) { s.textContent = originalSummary; p.textContent = originalBody; translated = false; translate.textContent = t('rev.translate'); return; }
+          translate.disabled = true; translate.textContent = t('rev.translating');
+          try {
+            [translatedSummary, translatedBody] = await Promise.all([translateAniReview(originalSummary), translateAniReview(originalBody)]);
+            s.textContent = translatedSummary; p.textContent = translatedBody; translated = true; translate.textContent = t('rev.original');
+          } catch (_) { translate.textContent = t('rev.translatefail'); }
+          finally { translate.disabled = false; }
+        });
+        d.append(s, meta, p, translate, note); revBox.append(d);
       });
       rb.classList.add('hidden');
     } catch (err) { msg.textContent = err && err.retry ? t('net.limitwait', {n:err.retry}) : t('disc.error'); rb.disabled = false; }
