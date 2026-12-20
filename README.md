@@ -40,7 +40,7 @@ L'app usa AniList per catalogo, immagini e calendario; è quindi necessaria una 
 - Generi con accenti luminosi e sfondi coordinati; le categorie senza risultati vengono nascoste.
 - Traduzione facoltativa delle recensioni pubbliche AniList tramite MyMemory. Il testo viene inviato al servizio esterno solo quando si preme “Traduci”; è possibile tornare all'originale.
 
-## Novità 8.0
+## Novità 8.0.1
 - Ranking: il pulsante Strumenti è sostituito da Impostazioni (il salto a una fascia resta nel pulsante ⇅).
 - Scorrimento laterale tra le sezioni (Ranking, Libreria, Scopri, Calendario, Profilo).
 - Recensioni: traduzione dei primi 1500 caratteri + "Traduci il resto"; traduzioni ricordate sul dispositivo (non nel backup).
