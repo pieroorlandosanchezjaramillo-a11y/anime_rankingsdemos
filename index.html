@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e9ecf6">
+<title>Anime Ranking 7.4.3 — Cascade System</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anime Ranking 7.4.3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+<style>
+.cal-ep .cal-act{grid-column:auto!important;justify-self:end!important;min-width:40px;min-height:40px;padding:0;border-radius:50%;font-size:1.15rem;line-height:1;box-shadow:none}
+.cal-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;text-align:center}
+.cal-empty .ico{font-size:2rem;opacity:.6}
+.cal-skel-row{display:grid;grid-template-columns:50px 58px 1fr;gap:10px;padding:12px;border-bottom:2px solid var(--soft)}
+.cal-skel-row div{border-radius:8px;background:linear-gradient(90deg,var(--panel2),var(--soft),var(--panel2));background-size:200% 100%;animation:discShimmer 1.2s linear infinite;min-height:20px}
+.cal-skel-row .cv{height:82px}
+@media(prefers-reduced-motion:reduce){.cal-skel-row div{animation:none}}
+</style>
+<link rel="stylesheet" href="css/modern.css">
+</head>
+<body class="has-bottom-nav">
+
+<div class="app">
+  <div class="main">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="eyebrow" data-i18n="eyebrow">Your personal list</div>
+        <div class="title-row"><h1 class="title" id="pageTitle">Anime Ranking</h1><button class="help-btn" id="helpBtn" type="button" data-t-aria-label="help" data-t-title="help" aria-label="Tutorial" title="Tutorial">?</button></div>
+        <p class="subtitle" id="pageSubtitle"></p>
+      </div>
+      <div class="stats" id="heroStats" aria-label="Stats">
+        <div class="stat"><strong id="totalCount">0</strong><span id="metaTotalLabel">anime</span></div>
+        <div class="stat"><strong id="tierCount">0</strong><span id="metaTierLabel">active tiers</span></div>
+      </div>
+    </header>
+
+    <div class="section-tabs" role="tablist" data-t-aria-label="aria.sections" aria-label="Sections">
+      <button class="section-tab active" data-section="home" type="button" data-i18n="nav.ranking">Ranking</button>
+      <button class="section-tab" data-section="library" type="button" data-i18n="nav.library">Library</button>
+      <button class="section-tab" data-section="discover" type="button" data-i18n="nav.discover">Discover</button>
+      <button class="section-tab" data-section="calendar" type="button" data-i18n="nav.calendar">Calendar</button>
+      <button class="section-tab" data-section="profile" type="button" data-i18n="nav.profile">Profile</button>
+    </div>
+
+    <section id="homeSection" class="app-section">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" data-t-placeholder="search.ph" data-t-aria-label="search.aria" placeholder="Search an anime in the ranking…" autocomplete="off" aria-label="Search anime">
+        </div>
+        <button class="btn btn-primary" id="addBtn" type="button" data-i18n="add.btn">＋ Add anime</button>
+      </div>
+      <div class="search-meta" id="searchMeta"></div>
+      <div class="banner hidden" id="backupBanner" role="region"></div>
+
+      <div class="toolbar">
+        <button class="toolbar-btn" id="copyPromptBtn" type="button" data-t-title="tb.prompt.t" title="Copy the full prompt">
+          <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+          <span class="tb-label" data-i18n="tb.prompt">Prompt</span>
+        </button>
+        <button class="toolbar-btn" id="toggleTiersBtn" type="button" title="Collapse all tiers">
+          <svg viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+          <span class="tb-label" id="toggleTiersLabel">Collapse all</span>
+        </button>
+        <button class="toolbar-btn" id="tierColorsBtn" type="button" aria-pressed="false" title="Tier colors">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-4a2 2 0 0 1-2-2V8a5 5 0 0 0-5-5Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg>
+          <span class="tb-label" data-i18n="tb.colors">Colors</span>
+        </button>
+        <div class="spacer"></div>
+        <button class="toolbar-btn" id="undoBtn" type="button" disabled data-t-title="tb.undo" title="Undo">
+          <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></svg>
+          <span class="tb-label" data-i18n="tb.undo">Undo</span>
+        </button>
+        <button class="toolbar-btn" id="resetBtn" type="button" data-t-title="tb.clear" title="Clear" style="color:var(--danger);border-color:var(--danger)">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>
+          <span class="tb-label" data-i18n="tb.clear">Clear</span>
+        </button>
+        <button class="toolbar-btn" id="moreBtn" type="button" data-t-aria-label="tb.tools" data-t-title="tb.tools" aria-label="Tools" title="Tools" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <span class="tb-label" data-i18n="tb.tools">Tools</span>
+        </button>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+      </div>
+
+      <div class="tiers" id="tiers" aria-label="Tiers"></div>
+      <div class="dropzone-new" id="newTierZone" data-drop="new"></div>
+    </section>
+
+    <section id="librarySection" class="app-section hidden">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="libraryFilter" type="search" data-t-placeholder="lib.search.ph" data-t-aria-label="lib.search.aria" placeholder="Search your entries…" autocomplete="off" aria-label="Search the library">
+        </div>
+        <button class="btn btn-primary" id="newLibraryBtn" type="button" data-i18n="lib.new">＋ New entry</button>
+      </div>
+      <div class="search-meta" data-i18n="lib.meta">Search your entries by title. To add a new anime use “New entry”.</div>
+
+      <div class="library-filters">
+        <select id="libraryStatusFilter" data-t-aria-label="aria.status" aria-label="Status">
+          <option value="" data-i18n="st.all">All statuses</option>
+          <option value="todo" data-i18n="status.todo">To watch</option>
+          <option value="watching" data-i18n="status.watching">Watching</option>
+          <option value="done" data-i18n="status.done">Completed</option>
+          <option value="dropped" data-i18n="status.dropped">Dropped</option>
+          <option value="none" data-i18n="st.none">No status</option>
+        </select>
+        <select id="libraryGenreFilter" data-t-aria-label="aria.genre" aria-label="Genre"><option value="" data-i18n="genre.all">All genres</option></select>
+        <select id="librarySort" data-t-aria-label="aria.sort" aria-label="Sort">
+          <option value="recent" data-i18n="sort.recent">Most recent</option>
+          <option value="title" data-i18n="sort.title">Title A–Z</option>
+          <option value="rating" data-i18n="sort.rating">Rating</option>
+        </select>
+      </div>
+
+      <div id="libraryStats" class="library-stats" aria-live="polite"></div>
+      <div id="libraryList" class="library-grid"></div>
+      <div id="libraryEmpty" class="empty-state hidden"></div>
+    </section>
+
+    <section id="discoverSection" class="app-section hidden">
+      <div class="disc-bar">
+        <div class="disc-searchbox">
+          <input id="discoverSearch" type="search" data-t-placeholder="disc.search.ph" placeholder="Search any anime…" autocomplete="off">
+          <button type="button" class="disc-clear hidden" id="discClear" data-t-aria-label="disc.clear" aria-label="Clear">×</button>
+        </div>
+        <div class="disc-chips hidden" id="discoverRecent"></div>
+        <div class="disc-chips" id="discoverOrigin"></div>
+        <div class="disc-chips" id="discoverChips"></div>
+      </div>
+      <div class="segmented disc-modes">
+        <button type="button" id="discModePop" class="active" data-i18n="disc.popular">Most popular</button>
+        <button type="button" id="discModeTrend" data-i18n="disc.trending">Trending now</button>
+      </div>
+      <div class="field-help" id="discoverStatus" aria-live="polite"></div>
+      <div id="discoverFeatured" class="discover-featured hidden"></div>
+      <div id="discoverResults" class="hidden"></div>
+      <div id="discoverRows"></div>
+    </section>
+
+    <section id="calendarSection" class="app-section hidden">
+      <div class="cal-bar">
+        <button class="btn cal-arrow" id="calPrev" type="button" data-t-aria-label="cal.prev" aria-label="Previous week">‹</button>
+        <div class="cal-week" id="calWeekLabel"></div>
+        <button class="btn cal-arrow" id="calNext" type="button" data-t-aria-label="cal.next" aria-label="Next week">›</button>
+        <button class="btn btn-secondary cal-todaybtn" id="calToday" type="button" data-i18n="cal.today">Today</button>
+        <button class="btn cal-infobtn" id="calInfoBtn" type="button" data-t-aria-label="cal.info" aria-label="Source and notes" aria-expanded="false">ⓘ</button>
+      </div>
+      <div class="cal-info-box hidden" id="calInfo"></div>
+      <div class="segmented cal-filter" style="max-width:none">
+        <button type="button" id="calAll" data-i18n="cal.all">All anime</button>
+        <button type="button" id="calMine" data-i18n="cal.mine">Only mine</button>
+      </div>
+      <div class="search-meta" id="calStatus" style="margin:8px 2px 10px;min-height:0"></div>
+      <div class="cal-strip" id="calStrip"></div>
+      <div id="calList"></div>
+    </section>
+
+    <section id="profileSection" class="app-section hidden">
+      <div class="page-head">
+        <h2 data-i18n="prof.title">Your profile</h2>
+        <button class="gear-btn" id="openSettingsBtn" type="button" data-t-aria-label="settings.open" data-t-title="settings.open" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        </button>
+      </div>
+      <section class="profile-identity prof-hero settings-card" aria-label="Personal profile">
+        <div class="profile-avatar" id="profileAvatarPreview" aria-hidden="true">◉</div>
+        <div class="profile-identity-fields">
+          <label class="field-label" for="profileNameInput" data-i18n="prof.nickname">Nickname</label>
+          <input id="profileNameInput" type="text" maxlength="40" autocomplete="nickname" data-t-placeholder="prof.nickname.ph" placeholder="Your nickname">
+          <label class="btn btn-quiet btn-sm" for="profileAvatarInput" data-i18n="prof.avatar">Choose profile image</label>
+          <input id="profileAvatarInput" type="file" accept="image/*" hidden>
+          <button class="btn btn-primary btn-sm" id="saveProfileIdentity" type="button" data-i18n="save">Save</button>
+        </div>
+      </section>
+      <div id="statsBody"></div>
+    </section>
+
+    <section id="entrySection" class="app-section hidden">
+      <div class="entry-top">
+        <button class="btn btn-quiet" id="entryBackBtn" type="button" data-i18n="back">← Back</button>
+        <h2 id="libraryEditTitle">Entry</h2>
+      </div>
+      <div id="entryView" class="hidden"></div>
+      <div id="entryEdit">
+      <div class="entry-card entry-hero">
+        <div class="entry-cover" id="libraryCoverPreview"></div>
+        <div class="entry-hero-main">
+          <label class="field-label" for="libraryTitleInput" data-i18n="field.title">Title</label>
+          <input id="libraryTitleInput" type="text" maxlength="250" autocomplete="off" data-t-placeholder="ent.title.ph" placeholder="Type a title to find covers">
+          <div class="status" id="libraryCoverSearchStatus"></div>
+          <div class="entry-cover-actions">
+            <button class="btn btn-secondary" id="findCoverBtn" type="button" data-i18n="ent.findcover">Find cover</button>
+            <label class="btn btn-quiet" for="libraryCoverInput" data-i18n="ent.upload">Upload cover</label>
+            <input id="libraryCoverInput" type="file" accept="image/*" hidden>
+            <button class="btn btn-quiet" id="removeLibraryCoverBtn" type="button" data-i18n="ent.removecover">Remove cover</button>
+          </div>
+        </div>
+      </div>
+      <div id="libraryCoverResults" class="autocomplete-results cover-gallery" style="margin:-4px 0 14px"></div>
+      <div class="entry-card">
+        <h3 class="entry-h" data-i18n="ent.details">Details</h3>
+        <div class="entry-grid">
+          <div><label class="field-label" for="libraryStatusInput" style="margin-top:0" data-i18n="field.status">Status</label>
+            <div class="edit-chips" id="statusChips"></div><select id="libraryStatusInput" class="sr-hide" tabindex="-1" aria-hidden="true"><option value="" data-i18n="ent.none">None</option><option value="todo" data-i18n="status.todo">To watch</option><option value="watching" data-i18n="status.watching">Watching</option><option value="done" data-i18n="status.done">Completed</option><option value="dropped" data-i18n="status.dropped">Dropped</option></select>
+          </div>
+          <div><label class="field-label" for="libraryRatingInput" style="margin-top:0" data-i18n="field.rating">Rating</label>
+            <div class="star-rate" id="starRate"></div><select id="libraryRatingInput" class="sr-hide" tabindex="-1" aria-hidden="true"><option value="" data-i18n="ent.norating">No rating</option><option value="10">10/10</option><option value="9.5">9.5/10</option><option value="9">9/10</option><option value="8.5">8.5/10</option><option value="8">8/10</option><option value="7.5">7.5/10</option><option value="7">7/10</option><option value="6.5">6.5/10</option><option value="6">6/10</option><option value="5.5">5.5/10</option><option value="5">5/10</option><option value="4.5">4.5/10</option><option value="4">4/10</option><option value="3.5">3.5/10</option><option value="3">3/10</option><option value="2.5">2.5/10</option><option value="2">2/10</option><option value="1.5">1.5/10</option><option value="1">1/10</option></select>
+          </div>
+        </div>
+        <label class="field-label" for="libraryReviewInput" data-i18n="field.review">Review</label>
+        <textarea id="libraryReviewInput" class="short"></textarea>
+        <label class="field-label" for="libraryNotesInput" data-i18n="field.notes">Private notes</label>
+        <textarea id="libraryNotesInput" class="short"></textarea>
+      </div>
+      <div class="entry-card">
+        <h3 class="entry-h"><span data-i18n="ent.genres">Genres</span> <small id="genreSummary"></small></h3>
+        <div id="genreSelected" class="genre-chips"></div>
+        <label class="field-label" for="genreInput" data-i18n="ent.addgenres">Add genres</label>
+        <div id="genrePresets" class="genre-chips"></div>
+        <div class="entry-search-row" style="margin-top:10px">
+          <input id="genreInput" type="text" maxlength="40" autocomplete="off" data-t-placeholder="ent.othergenre" placeholder="Other genre">
+          <button class="btn btn-secondary" id="addGenreBtn" type="button" data-i18n="add">Add</button>
+        </div>
+      </div>
+      <div class="entry-card">
+        <h3 class="entry-h"><span data-i18n="ent.seasons">Seasons</span> <small id="seasonSummary"></small></h3>
+        <div id="seasonList"></div>
+        <input id="seasonCoverInput" type="file" accept="image/*" hidden>
+        <button class="btn btn-quiet" id="addSeasonBtn" type="button" style="margin-top:10px" data-i18n="ent.addseason">+ Add season</button>
+        <label class="field-label" for="seasonSearchInput" data-i18n="ent.findseasons">Find seasons online</label>
+        <div class="entry-search-row">
+          <input id="seasonSearchInput" type="search" autocomplete="off" data-t-placeholder="ent.animename" placeholder="Anime name">
+          <button class="btn btn-secondary" id="seasonSearchBtn" type="button" data-i18n="search">Search</button>
+        </div>
+        <div class="status" id="seasonSearchStatus" style="margin-top:8px"></div>
+        <div id="seasonResults" class="autocomplete-results cover-gallery"></div>
+      </div>
+      <div class="entry-actions">
+        <button class="btn btn-danger" id="deleteLibraryEntryBtn" type="button" style="margin-right:auto" data-i18n="delete">Delete</button>
+        <button class="btn btn-quiet" id="cancelLibraryEditBtn" type="button" data-i18n="cancel">Cancel</button>
+        <button class="btn btn-primary" id="saveLibraryEntryBtn" type="button" data-i18n="save">Save</button>
+      </div>
+      </div>
+    </section>
+
+    <section id="settingsSection" class="app-section hidden">
+      <div class="settings-top">
+        <button class="btn btn-quiet" id="settingsBackBtn" type="button" data-i18n="back">← Back</button>
+      </div>
+      <div class="settings-tabs" role="tablist" aria-label="Settings">
+        <button class="settings-tab active" data-settings="look" type="button" data-i18n="set.look">Appearance</button>
+        <button class="settings-tab" data-settings="tools" type="button" data-i18n="set.tools">Tools</button>
+        <button class="settings-tab" data-settings="data" type="button" data-i18n="set.data">Data</button>
+        <button class="settings-tab" data-settings="about" type="button" data-i18n="set.about">Info</button>
+      </div>
+
+      <div class="settings-pane active" data-pane="look">
+        <section class="settings-card">
+          <h3 data-i18n="lang.title">Language</h3>
+          <p data-i18n="lang.desc">Interface language. Anime titles are never translated.</p>
+          <select id="languageSelect" data-t-aria-label="lang.title" aria-label="Language">
+            <option value="en">English</option>
+            <option value="it">Italiano</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="ja">日本語</option>
+          </select>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="country.title">Country / time zone</h3>
+          <p data-i18n="country.desc">Used to display calendar dates and airing times in the selected time zone.</p>
+          <select id="countrySelect" data-t-aria-label="country.title" aria-label="Country / time zone">
+            <option value="device" data-i18n="country.device">Use device time zone</option>
+            <option value="Europe/Rome">Italia — Roma</option>
+            <option value="Europe/London">Regno Unito — Londra</option>
+            <option value="Europe/Madrid">Spagna — Madrid</option>
+            <option value="Europe/Paris">Francia — Parigi</option>
+            <option value="Europe/Berlin">Germania — Berlino</option>
+            <option value="Europe/Lisbon">Portogallo — Lisbona</option>
+            <option value="Asia/Tokyo">Giappone — Tokyo</option>
+            <option value="Asia/Kolkata">India — Kolkata</option>
+            <option value="America/New_York">Stati Uniti — New York</option>
+            <option value="America/Los_Angeles">Stati Uniti — Los Angeles</option>
+            <option value="America/Sao_Paulo">Brasile — San Paolo</option>
+            <option value="America/Mexico_City">Messico — Città del Messico</option>
+            <option value="America/Toronto">Canada — Toronto</option>
+            <option value="Australia/Sydney">Australia — Sydney</option>
+          </select>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="theme.title">Theme</h3>
+          <p data-i18n="theme.desc">Light or dark. Your choice is included in the backup.</p>
+          <div class="setting-row">
+            <label for="themeToggle"><strong data-i18n="theme.dark">Dark theme</strong><span class="field-help" data-i18n="theme.dark.h">Turn off for the light theme.</span></label>
+            <label class="switch"><input id="themeToggle" type="checkbox"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+          </div>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="colors.title">Tier colors</h3>
+          <p data-i18n="colors.desc">Choose the color of each tier. The palette button in the toolbar turns color mode on/off.</p>
+          <div class="tier-color-list" id="tierColorList"></div>
+        </section>
+      </div>
+
+      <div class="settings-pane" data-pane="tools">
+        <section class="settings-card">
+          <h3 data-i18n="prompt.title">Prompt</h3>
+          <p data-i18n="prompt.desc">The final part of the copied text. Fixed sections update automatically.</p>
+          <div class="fixed-part"><strong data-i18n="prompt.p1">1 · Introduction — fixed</strong></div>
+          <div class="fixed-part"><strong data-i18n="prompt.p2">2 · Tier list — fixed</strong></div>
+          <div class="fixed-part" id="promptNotesPreview"><strong>3</strong></div>
+          <label class="field-label" for="promptInput" data-i18n="prompt.p4">4 · Final part</label>
+          <textarea id="promptInput" rows="4" style="min-height:110px"></textarea>
+          <div class="setting-actions">
+            <button class="btn btn-secondary btn-sm" id="resetPrompt" type="button" data-i18n="reset">Reset</button>
+            <button class="btn btn-primary btn-sm" id="savePrompt" type="button" data-i18n="save">Save</button>
+          </div>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="titles.title">Title list</h3>
+          <p data-i18n="titles.desc">All titles, one per line, without tiers.</p>
+          <div class="segmented" style="max-width:320px">
+            <button type="button" id="modeRecent" data-i18n="titles.recent">Latest added</button>
+            <button type="button" id="modeTiers" data-i18n="titles.bytier">By tier</button>
+          </div>
+          <div class="list-meta" id="titlesMeta"></div>
+          <textarea class="titles-area" id="titlesText" readonly></textarea>
+          <div class="setting-actions">
+            <button class="btn btn-secondary btn-sm" id="copyTitles" type="button" data-i18n="copy.list">Copy list</button>
+          </div>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="hist.title">History</h3>
+          <p data-i18n="hist.desc">Restore a previous state (last 15 changes).</p>
+          <div class="option-list" id="historyList"></div>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="online.title">Online search</h3>
+          <p data-i18n="online.desc">Free public catalog: AniList, with Tenrai as backup.</p>
+          <div class="setting-row">
+            <label for="onlineEnabledToggle"><strong data-i18n="online.enable">Enable online search</strong></label>
+            <label class="switch"><input id="onlineEnabledToggle" type="checkbox"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+          </div>
+          <p id="onlineSettingStatus" class="field-help" style="margin-top:8px"></p>
+          <div class="setting-row">
+            <label for="adultToggle"><strong data-i18n="adult.title">Include adult content (18+)</strong></label>
+            <label class="switch"><input id="adultToggle" type="checkbox"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+          </div>
+          <p class="field-help" style="margin-top:8px" data-i18n="adult.desc">Off by default. When on, online results and the calendar can include adult titles and covers, marked 18+.</p>
+        </section>
+      </div>
+
+      <div class="settings-pane" data-pane="data">
+        <section class="settings-card">
+          <h3 data-i18n="backup.title">Backup</h3>
+          <p data-i18n="backup.desc">Includes ranking, preferences and library. Private notes only if you select them.</p>
+          <div class="setting-row">
+            <label for="includePrivateNotesToggle" data-i18n="backup.notes">Include private notes</label>
+            <input id="includePrivateNotesToggle" type="checkbox">
+          </div>
+          <p class="field-help" id="storageInfo"></p>
+          <div class="setting-actions">
+            <button class="btn btn-primary btn-sm" id="downloadBtn" type="button" data-i18n="backup.download">Download backup</button>
+            <button class="btn btn-secondary btn-sm" id="uploadBtn" type="button" data-i18n="backup.load">Load backup</button>
+          </div>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="maint.title">Maintenance</h3>
+          <p data-i18n="maint.desc">Destructive actions. Clearing the ranking can be undone from the history, the library cannot: download a backup first.</p>
+          <div class="setting-actions">
+            <button class="btn btn-danger btn-sm" id="resetAllBtn" type="button" data-i18n="maint.rank">Clear ranking</button>
+            <button class="btn btn-danger btn-sm" id="clearLibraryBtn" type="button" data-i18n="maint.lib">Clear library</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="settings-pane" data-pane="about">
+        <section class="settings-card">
+          <h3 data-i18n="tut.title">Tutorial</h3>
+          <p data-i18n="tut.desc">A short tour of the ranking, library, calendar, profile and backup. It only starts when you ask.</p>
+          <button class="btn btn-primary" id="startTourBtn" type="button" style="margin-top:8px" data-i18n="tut.start">Start tutorial</button>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="how.title">How it works</h3>
+          <p data-i18n="how.p1">Each tier groups 5 titles on the same level. Within a tier there is no order: the titles are equivalent.</p>
+          <p class="stat-note" style="margin-top:6px" data-i18n="how.p2">The cascade: when you add a title to a full tier, choose who gives up their spot or send the new title down to the next tier.</p>
+        </section>
+        <section class="settings-card">
+          <h3 data-i18n="sc.title">Shortcuts</h3>
+          <div class="link-row"><span><strong>/</strong> <span data-i18n="sc.search">Search</span></span><span style="color:var(--muted);font-size:.8rem" data-i18n="sc.search.d">only in Ranking</span></div>
+          <div class="link-row"><span><strong>Esc</strong> <span data-i18n="sc.close">Close</span></span><span style="color:var(--muted);font-size:.8rem" data-i18n="sc.close.d">cancels a drag or dialogs</span></div>
+          <div class="link-row"><span><strong>Enter</strong> <span data-i18n="sc.confirm">Confirm</span></span><span style="color:var(--muted);font-size:.8rem" data-i18n="sc.confirm.d">in the Add/Rename fields</span></div>
+          <div class="link-row"><span><strong data-i18n="sc.hold">Press and hold a title</strong> <span data-i18n="sc.move">Move</span></span><span style="color:var(--muted);font-size:.8rem" data-i18n="sc.move.d">then drag it onto a tier (with a mouse, just drag)</span></div>
+          <div class="link-row"><span><strong data-i18n="sc.swipe">Swipe ↑ on a tier header</strong> <span data-i18n="sc.fold">Collapse/expand</span></span><span style="color:var(--muted);font-size:.8rem" data-i18n="sc.fold.d">works with a mouse too</span></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <aside class="panel" id="asidePanel" aria-label="Title details">
+    <div class="panel-empty" id="panelEmpty">
+      <span class="pe-icon">▤</span>
+      <div data-i18n="panel.empty">Select a title to see its details.</div>
+    </div>
+    <div class="panel-content hidden" id="panelContent">
+      <div>
+        <div class="panel-title" id="panelTitle"></div>
+        <div class="panel-subtitle" id="panelSubtitle"></div>
+      </div>
+      <div class="panel-actions" id="panelActions"></div>
+      <div class="panel-meta" id="panelMeta"></div>
+    </div>
+  </aside>
+</div>
+
+<nav class="bottom-nav" data-t-aria-label="aria.nav" aria-label="Navigation">
+  <button class="bottom-tab active" data-section="home" type="button">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    <span data-i18n="nav.ranking">Ranking</span>
+  </button>
+  <button class="bottom-tab" data-section="library" type="button">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+    <span data-i18n="nav.library">Library</span>
+  </button>
+  <button class="bottom-tab" data-section="discover" type="button">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+    <span data-i18n="nav.discover">Discover</span>
+  </button>
+  <button class="bottom-tab" data-section="calendar" type="button">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>
+    <span data-i18n="nav.calendar">Calendar</span>
+  </button>
+  <button class="bottom-tab" data-section="profile" type="button">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    <span data-i18n="nav.profile">Profile</span>
+  </button>
+</nav>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="toolsDrawer" aria-label="Tools" aria-hidden="true">
+  <div class="drawer-head"><strong data-i18n="tb.tools">Tools</strong><button class="icon-btn" id="closeDrawer" type="button" data-t-aria-label="close" aria-label="Close">✕</button></div>
+  <div class="drawer-section" data-i18n="dr.content">Content</div>
+  <button class="drawer-item" id="openPromptEditor" type="button">
+    <span class="di-icon">✎</span>
+    <span><span class="di-title" data-i18n="dr.prompt">Customize prompt</span><span class="di-desc" data-i18n="dr.prompt.d">Edit the final part of the copied text.</span></span>
+  </button>
+  <button class="drawer-item" id="openTitlesList" type="button">
+    <span class="di-icon">☰</span>
+    <span><span class="di-title" data-i18n="titles.title">Title list</span><span class="di-desc" data-i18n="dr.titles.d">Titles only, without tiers.</span></span>
+  </button>
+  <button class="drawer-item" id="openHistory" type="button">
+    <span class="di-icon">⟲</span>
+    <span><span class="di-title" data-i18n="hist.title">History</span><span class="di-desc" data-i18n="dr.hist.d">Restore a previous state.</span></span>
+  </button>
+  <div class="drawer-section" data-i18n="dr.goto">Go to</div>
+  <button class="drawer-item" id="openJump" type="button">
+    <span class="di-icon">⇅</span>
+    <span><span class="di-title" data-i18n="jump.title">Go to a tier</span><span class="di-desc" data-i18n="dr.jump.d">Jump straight to a TOP.</span></span>
+  </button>
+</aside>
+
+<button class="fab hidden" id="jumpFab" type="button" data-t-aria-label="jump.title" data-t-title="jump.title" aria-label="Go to a tier" title="Go to a tier">⇅</button>
+
+<div class="overlay" id="discoverOverlay" role="dialog" aria-modal="true">
+ <div class="modal">
+  <div id="discoverDetail"></div>
+ </div>
+</div>
+
+<div class="overlay" id="addOverlay" role="dialog" aria-modal="true">
+ <div class="modal">
+  <h2 id="addTitle">Add a new anime</h2>
+  <p id="addDescription"></p>
+  <div class="setting-row" style="padding:0 0 12px;border-bottom:none">
+    <label for="bulkModeToggle"><strong data-i18n="bulk.title">Bulk add</strong><span class="field-help" data-i18n="bulk.help">One title per line.</span></label>
+    <label class="switch"><input id="bulkModeToggle" type="checkbox"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+  </div>
+  <label class="field-label" for="titleInput" data-i18n="field.title">Title</label>
+  <textarea id="titleInput" class="short" rows="1"></textarea>
+  <div class="field-help" id="titleInputHelp"></div>
+  <div id="addOnlineSearchStatus" class="field-help"></div>
+  <div id="addOnlineResults" class="autocomplete-results"></div>
+  <div id="duplicateWarning" class="duplicate-warning"></div>
+  <label class="field-label" for="tierSelect" data-i18n="field.tier">Tier</label>
+  <select id="tierSelect"></select>
+  <div class="modal-actions"><button class="btn btn-quiet" id="cancelAdd" data-i18n="cancel">Cancel</button><button class="btn btn-primary" id="confirmAdd">Continue</button></div>
+ </div>
+</div>
+
+<div class="overlay" id="cascadeOverlay" role="dialog" aria-modal="true">
+ <div class="modal">
+  <h2 id="cascadeTitle"></h2>
+  <p id="cascadeDesc"></p>
+  <div class="option-list compact" id="cascadeOptions"></div>
+  <div class="modal-actions"><button class="btn btn-quiet" id="cancelCascade" data-i18n="cancel">Cancel</button></div>
+ </div>
+</div>
+
+<div class="overlay" id="summaryOverlay" role="dialog" aria-modal="true">
+ <div class="modal">
+  <h2 data-i18n="sum.title">Cascade summary</h2>
+  <ul class="summary-list" id="summaryList"></ul>
+  <div class="modal-actions"><button class="btn btn-quiet" id="summaryUndo" data-i18n="sum.undo">Undo all</button><button class="btn btn-primary" id="summaryOk" data-i18n="ok">Ok</button></div>
+ </div>
+</div>
+
+<div class="overlay" id="renameOverlay" role="dialog" aria-modal="true">
+ <div class="modal">
+  <h2 data-i18n="chip.rename">Rename</h2>
+  <label class="field-label" for="renameInput" data-i18n="ren.new">New title</label>
+  <input id="renameInput" type="text" autocomplete="off">
+  <div style="margin:6px 0"><button class="btn btn-secondary" id="renameOnlineSearchBtn" type="button" style="width:100%" data-i18n="ren.search">Search online</button></div>
+  <div id="renameOnlineSearchStatus" class="field-help"></div>
+  <div id="renameOnlineResults" class="library-results"></div>
+  <div id="renameWarning" class="duplicate-warning"></div>
+  <div class="modal-actions"><button class="btn btn-quiet" id="cancelRename" data-i18n="cancel">Cancel</button><button class="btn btn-primary" id="confirmRename" disabled data-i18n="save">Save</button></div>
+ </div>
+</div>
+
+<div class="overlay" id="calendarSeasonOverlay" role="dialog" aria-modal="true" aria-labelledby="calendarSeasonTitle">
+ <div class="modal">
+  <h2 id="calendarSeasonTitle" data-i18n="cal.link.title">Add as a season</h2>
+  <p id="calendarSeasonDescription"></p>
+  <label class="field-label" for="calendarParentSelect" data-i18n="cal.link.parent">Existing anime card</label>
+  <select id="calendarParentSelect"></select>
+  <div class="modal-actions">
+   <button class="btn btn-quiet" id="calendarSeasonCancel" type="button" data-i18n="cancel">Cancel</button>
+   <button class="btn btn-primary" id="calendarSeasonConfirm" type="button" data-i18n="cal.link.add">Add season</button>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="jumpOverlay" role="dialog" aria-modal="true">
+ <div class="modal">
+  <h2 data-i18n="jump.title">Go to a tier</h2>
+  <p data-i18n="jump.desc">Tap a tier to jump straight to it.</p>
+  <div class="jump-quick"><button class="btn btn-secondary" id="jumpTop" type="button" data-i18n="jump.top">↑ Top</button><button class="btn btn-secondary" id="jumpBottom" type="button" data-i18n="jump.bottom">↓ Bottom</button></div>
+  <div class="jump-grid" id="jumpGrid"></div>
+  <div class="modal-actions"><button class="btn btn-quiet" id="closeJump" data-i18n="close">Close</button></div>
+ </div>
+</div>
+
+<div class="overlay tour-overlay" id="tourOverlay" role="dialog" aria-modal="false" aria-labelledby="tourTitle">
+ <div class="modal">
+  <div class="tour-count" id="tourCount"></div>
+  <h2 id="tourTitle"></h2>
+  <p id="tourText"></p>
+  <div class="modal-actions">
+    <button class="btn btn-quiet" id="tourSkip" type="button" data-i18n="tour.skip">Skip</button>
+    <button class="btn btn-secondary" id="tourBack" type="button" data-i18n="back.plain">Back</button>
+    <button class="btn btn-primary" id="tourNext" type="button">Next</button>
+  </div>
+ </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+
+<script src="js/app.js"></script>
+</body>
+</html>
