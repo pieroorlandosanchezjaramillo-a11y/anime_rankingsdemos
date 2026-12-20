@@ -300,13 +300,13 @@ body.has-bottom-nav .app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0
 .settings-group-body .setting-actions{gap:8px;margin-top:10px}
 @media(max-width:699px){.settings-group>summary{min-height:62px;padding:9px 3px}.settings-group-body{padding-left:42px}.settings-group-body .settings-card{padding:12px 0}}
 
-/* Profile identity: swap the avatar and name/editor sides. */
-.prof-hero{flex-direction:row-reverse;align-items:center;text-align:left;justify-content:space-between;gap:18px;padding:18px}
+/* Profile identity: photo on the left, name and editor on the right. */
+.prof-hero{flex-direction:row;align-items:center;text-align:left;justify-content:space-between;gap:18px;padding:18px}
 .prof-hero .profile-avatar{order:0;flex:0 0 88px;width:88px;height:88px}
 .prof-hero .profile-identity-fields{order:1;flex:1;min-width:0;width:auto;align-items:flex-start;justify-content:flex-start}
 .prof-hero .profile-identity-fields .field-label{text-align:left}
 .prof-hero #profileNameInput{text-align:left;width:100%;font-family:var(--body);font-size:1rem}
-@media(max-width:480px){.prof-hero{flex-direction:row-reverse;align-items:center;gap:12px;padding:13px}.prof-hero .profile-avatar{width:68px;height:68px;flex-basis:68px}.prof-hero .profile-identity-fields{width:auto}.prof-hero .profile-identity-fields .btn{font-size:.72rem;padding:7px 9px}}
+@media(max-width:480px){.prof-hero{flex-direction:row;align-items:center;gap:12px;padding:13px}.prof-hero .profile-avatar{width:68px;height:68px;flex-basis:68px}.prof-hero .profile-identity-fields{width:auto}.prof-hero .profile-identity-fields .btn{font-size:.72rem;padding:7px 9px}}
 
 /* Calendar: the week controls live inside the Choose a day panel. */
 .cal-dashboard{gap:11px}
@@ -338,3 +338,28 @@ body.has-bottom-nav .app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0
 .rev-translate{margin:7px 0 2px;min-height:32px}
 .rev-translate-note{font-size:.66rem;line-height:1.35;margin-top:3px}
 @media(prefers-reduced-motion:reduce){.disc-genre-chip,.settings-group>summary{transition:none}}
+
+/* ===== 7.9: settings as a list with sub-pages ===== */
+#settingsSection .settings-group{display:none;border:0}
+#settingsSection .settings-group>summary{display:none}
+#settingsSection .settings-group-body{padding:0}
+#settingsSection .settings-group-body .settings-pane{display:block!important;animation:none}
+#settingsSection.is-sub .settings-group.sp-on{display:block}
+#settingsSection .settings-group-body .settings-card{display:none}
+#settingsSection.is-sub .settings-group-body .settings-card.sp-active{display:block;margin:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:none;animation:secIn .22s ease-out}
+#settingsSection.is-sub .settings-group-body .settings-card.sp-active>h3{display:none}
+#settingsHome{display:block}
+#settingsSection.is-sub #settingsHome{display:none}
+.set-search{margin:0 0 6px}
+.set-cat{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 6px 7px}
+.set-list{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.set-row{display:grid;grid-template-columns:38px minmax(0,1fr) 18px;gap:13px;align-items:center;width:100%;min-height:64px;padding:11px 14px;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;cursor:pointer}
+.set-row:last-child{border-bottom:0}
+.set-row:active,.set-row:hover{background:var(--panel2)}
+.set-ico{width:38px;height:38px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;color:var(--text)}
+.set-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.set-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.set-copy strong{font-size:.92rem;font-weight:700;line-height:1.2}
+.set-copy small{font-size:.74rem;color:var(--muted);line-height:1.3;font-weight:500}
+.set-chev{color:var(--muted);font-size:1.3rem;text-align:center}
+.set-none{color:var(--muted);text-align:center;padding:30px 10px;font-size:.88rem}

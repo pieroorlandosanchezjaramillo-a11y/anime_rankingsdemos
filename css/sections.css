@@ -155,11 +155,6 @@
 .season-ctrl{flex-wrap:nowrap;gap:5px}
 .season-ctrl input[type=number]{width:56px!important;flex:0 0 56px}
 .entry-actions{box-shadow:0 -6px 12px -8px rgba(0,0,0,.25);padding:10px 4px}
-.prof-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.prof-hero .profile-avatar{width:96px;height:96px;flex-basis:96px;font-size:2.4rem;border-width:3px;box-shadow:4px 4px 0 var(--shadow)}
-.prof-hero .profile-identity-fields{width:100%;justify-content:center}
-.prof-hero #profileNameInput{text-align:center;font-family:var(--display);font-size:1.15rem;min-height:46px}
-.prof-hero .profile-identity-fields .field-label{text-align:center}
 .prof-group{margin-bottom:14px}
 .prof-group>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font:400 1.05rem var(--display);padding:8px 2px;min-height:44px}
 .prof-group>summary::-webkit-details-marker{display:none}

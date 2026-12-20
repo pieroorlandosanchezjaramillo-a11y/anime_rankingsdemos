@@ -99,6 +99,21 @@ const L = {
 'delete':[`Delete`,`Elimina`,`Eliminar`,`Eliminar`,`削除`],
 'cancel':[`Cancel`,`Annulla`,`Cancelar`,`Cancelar`,`キャンセル`],
 'save':[`Save`,`Salva`,`Guardar`,`Guardar`,`保存`],
+'sd.lang':[`Interface language`,`Lingua dell’interfaccia`,`Idioma de la interfaz`,`Idioma da interface`,`表示言語`],
+'sd.theme':[`Light or dark`,`Chiaro o scuro`,`Claro u oscuro`,`Claro ou escuro`,`ライト／ダーク`],
+'sd.colors':[`Colors of the tiers`,`Colori delle fasce`,`Colores de las franjas`,`Cores das faixas`,`ティアの色`],
+'sd.prompt':[`Text copied with the ranking`,`Testo copiato con la classifica`,`Texto copiado con el ranking`,`Texto copiado com o ranking`,`ランキングと一緒にコピーするテキスト`],
+'sd.titles':[`All titles in one list`,`Tutti i titoli in un elenco`,`Todos los títulos en una lista`,`Todos os títulos numa lista`,`全タイトルの一覧`],
+'sd.hist':[`Restore the last changes`,`Ripristina le ultime modifiche`,`Restaura los últimos cambios`,`Repõe as últimas alterações`,`直近の変更を元に戻す`],
+'sd.country':[`Time zone for the calendar`,`Fuso orario del calendario`,`Zona horaria del calendario`,`Fuso horário do calendário`,`カレンダーのタイムゾーン`],
+'sd.online':[`Online catalog and 18+ content`,`Catalogo online e contenuti 18+`,`Catálogo online y contenido 18+`,`Catálogo online e conteúdo 18+`,`オンラインカタログと18+`],
+'sd.backup':[`Download or load your data`,`Scarica o carica i tuoi dati`,`Descarga o carga tus datos`,`Descarrega ou carrega os teus dados`,`データの保存と読み込み`],
+'sd.maint':[`Clear ranking or library`,`Svuota classifica o libreria`,`Vaciar ranking o biblioteca`,`Limpar ranking ou biblioteca`,`ランキングやライブラリを消去`],
+'sd.tutorial':[`Start the guided tour`,`Avvia la visita guidata`,`Inicia el recorrido guiado`,`Inicia a visita guiada`,`ガイドツアーを開始`],
+'sd.how':[`Tiers and cascade explained`,`Fasce e cascata spiegate`,`Franjas y cascada explicadas`,`Faixas e cascata explicadas`,`ティアとカスケードの説明`],
+'sd.shortcuts':[`Keys and gestures`,`Tasti e gesti`,`Teclas y gestos`,`Teclas e gestos`,`キーとジェスチャー`],
+'set.search.ph':[`Search settings`,`Cerca nelle impostazioni`,`Buscar en ajustes`,`Pesquisar nas definições`,`設定を検索`],
+'set.search.none':[`No settings found.`,`Nessuna impostazione trovata.`,`No se encontraron ajustes.`,`Nenhuma definição encontrada.`,`設定が見つかりません。`],
 'set.look':[`Appearance`,`Aspetto`,`Apariencia`,`Aparência`,`外観`],
 'set.tools':[`Tools`,`Strumenti`,`Herramientas`,`Ferramentas`,`ツール`],
 'set.data':[`Data`,`Dati`,`Datos`,`Dados`,`データ`],
@@ -551,7 +566,7 @@ function updateLangSelect() { if ($('languageSelect')) $('languageSelect').value
 function refreshAll() {
   applyI18n(); updateHero(); setAddMode(bulkAddMode); if (typeof syncEditorControls === 'function' && currentSection === 'entry' && entryMode === 'edit') syncEditorControls();
   render(); renderLibrary(); renderColorSettings(); renderTitles(); renderHistory(); renderPromptNotesPreview();
-  updateOnlineSettings(); updateColorToggle(); updateStorageInfo(); updateBackupBanner(); updateLangSelect();
+  updateOnlineSettings(); updateColorToggle(); updateStorageInfo(); updateBackupBanner(); updateLangSelect(); if (typeof renderSettingsHome === 'function') renderSettingsHome();
   if (currentSection === 'profile') renderStats();
   if (currentSection === 'calendar') renderCalendar();
   if (currentSection === 'discover') renderDiscover();
@@ -2020,20 +2035,80 @@ function showSection(name) {
   if (name === 'discover') openDiscover();
   if (name === 'calendar') openCalendar();
   if (name === 'profile') renderStats();
-  if (name === 'settings') { renderColorSettings(); renderTitles(); renderHistory(); renderPromptNotesPreview(); updateStorageInfo(); fillPromptInput(); updateLangSelect(); }
+  if (name === 'settings') { setSettingsView(null); renderColorSettings(); renderTitles(); renderHistory(); renderPromptNotesPreview(); updateStorageInfo(); fillPromptInput(); updateLangSelect(); }
   highlightNav(name === 'entry' ? 'library' : name === 'settings' ? 'profile' : name);
   window.scrollTo({top: 0, behavior: 'auto'});
 }
 $('openSettingsBtn')?.addEventListener('click', () => showSection('settings'));
-$('settingsBackBtn')?.addEventListener('click', () => showSection('profile'));
+$('settingsBackBtn')?.addEventListener('click', () => { if (settingsView) setSettingsView(null); else showSection('profile'); });
 document.querySelectorAll('[data-section]').forEach(btn => {
   btn.addEventListener('click', () => showSection(btn.dataset.section));
 });
+const SET_ICONS = {
+  lang:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  theme:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  colors:'<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+  prompt:'<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+  titles:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+  hist:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  country:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  online:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  backup:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  maint:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 0V4a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/>',
+  tutorial:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+  how:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  shortcuts:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'
+};
+const SET_CATS = [
+  {key:'set.look', items:['lang','theme','colors']},
+  {key:'set.tools2', items:['prompt','titles','hist']},
+  {key:'set.catalog', items:['country','online']},
+  {key:'set.data', items:['backup','maint']},
+  {key:'set.about', items:['tutorial','how','shortcuts']}
+];
+const SET_TITLE = {lang:'lang.title', theme:'theme.title', colors:'colors.title', prompt:'prompt.title', titles:'titles.title', hist:'hist.title', country:'country.title', online:'online.title', backup:'backup.title', maint:'maint.title', tutorial:'tut.title', how:'how.title', shortcuts:'sc.title'};
+const SET_WORDS = {lang:'language idioma lingua langue', theme:'dark light dark mode tema scuro chiaro', colors:'color colori tier fasce', prompt:'prompt text testo copy copia', titles:'titles list titoli elenco', hist:'history cronologia undo annulla', country:'time zone fuso orario paese country calendar', online:'online catalog catalogo anilist 18 adult adulti', backup:'backup export import esporta importa json notes note', maint:'clear delete reset svuota elimina cancella', tutorial:'tutorial tour guida', how:'how it works cascade cascata come funziona', shortcuts:'shortcuts scorciatoie keyboard tastiera'};
+let settingsView = null;
+function setSettingsView(id) {
+  settingsView = id || null;
+  const sec = $('settingsSection'); if (!sec) return;
+  sec.classList.toggle('is-sub', !!settingsView);
+  sec.querySelectorAll('.settings-card[data-sp]').forEach(c => c.classList.toggle('sp-active', c.dataset.sp === settingsView));
+  sec.querySelectorAll('.settings-group').forEach(g => { g.open = true; g.classList.toggle('sp-on', !!(settingsView && g.querySelector('.settings-card[data-sp="' + settingsView + '"]'))); });
+  renderSettingsHome(); window.scrollTo({top: 0, behavior: 'auto'});
+}
+function renderSettingsHome() {
+  const home = $('settingsHome'), head = $('settingsHeading'); if (!home) return;
+  if (head) { if (settingsView) { head.removeAttribute('data-i18n'); head.textContent = t(SET_TITLE[settingsView]); } else { head.setAttribute('data-i18n', 'settings.title'); head.textContent = t('settings.title'); } }
+  const keep = $('settingsSearchInput') ? $('settingsSearchInput').value : '';
+  home.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className = 'search-row set-search';
+  wrap.innerHTML = '<div class="search-wrap"><span class="search-icon">⌕</span><input id="settingsSearchInput" type="search" autocomplete="off"></div>';
+  home.append(wrap);
+  const inp = wrap.querySelector('input'); inp.placeholder = t('set.search.ph'); inp.setAttribute('aria-label', t('set.search.ph')); inp.value = keep;
+  const holder = document.createElement('div'); home.append(holder);
+  const paint = () => {
+    const q = inp.value.trim().toLowerCase(); holder.innerHTML = ''; let shown = 0;
+    SET_CATS.forEach(cat => {
+      const rows = cat.items.filter(id => !q || (t(SET_TITLE[id]) + ' ' + t('sd.' + id) + ' ' + SET_WORDS[id]).toLowerCase().includes(q));
+      if (!rows.length) return; shown += rows.length;
+      const h = document.createElement('div'); h.className = 'set-cat'; h.textContent = t(cat.key); holder.append(h);
+      const list = document.createElement('div'); list.className = 'set-list';
+      rows.forEach(id => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'set-row';
+        b.innerHTML = '<span class="set-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + SET_ICONS[id] + '</svg></span><span class="set-copy"><strong></strong><small></small></span><span class="set-chev" aria-hidden="true">›</span>';
+        b.querySelector('strong').textContent = t(SET_TITLE[id]); b.querySelector('small').textContent = t('sd.' + id);
+        b.addEventListener('click', () => setSettingsView(id)); list.append(b);
+      });
+      holder.append(list);
+    });
+    if (!shown) { const n = document.createElement('div'); n.className = 'set-none'; n.textContent = t('set.search.none'); holder.append(n); }
+  };
+  inp.addEventListener('input', paint); paint();
+}
 function openSettingsPane(name) {
-  const target = document.querySelector(`.settings-group[data-settings-group="${name}"]`);
-  if (!target) return;
-  document.querySelectorAll('.settings-group').forEach(group => { group.open = group === target; });
-  target.open = true;
+  const map = {data:'backup', about:'tutorial', tools:'prompt', look:'lang', catalog:'country'};
+  setSettingsView(map[name] || name);
 }
 
 /* ============ TOOLS DRAWER ============ */
@@ -2056,9 +2131,9 @@ $('moreBtn')?.addEventListener('click', () => {
 });
 $('closeDrawer')?.addEventListener('click', closeDrawer);
 $('drawerBackdrop')?.addEventListener('click', closeDrawer);
-$('openPromptEditor')?.addEventListener('click', () => { closeDrawer(); showSection('settings'); openSettingsPane('tools'); setTimeout(() => $('promptInput')?.focus(), 100); });
-$('openTitlesList')?.addEventListener('click', () => { closeDrawer(); showSection('settings'); openSettingsPane('tools'); setTimeout(() => $('titlesText')?.scrollIntoView({behavior:'smooth', block:'center'}), 100); });
-$('openHistory')?.addEventListener('click', () => { closeDrawer(); showSection('settings'); openSettingsPane('tools'); setTimeout(() => $('historyList')?.scrollIntoView({behavior:'smooth', block:'center'}), 100); });
+$('openPromptEditor')?.addEventListener('click', () => { closeDrawer(); showSection('settings'); openSettingsPane('prompt'); setTimeout(() => $('promptInput')?.focus(), 100); });
+$('openTitlesList')?.addEventListener('click', () => { closeDrawer(); showSection('settings'); openSettingsPane('titles'); setTimeout(() => $('titlesText')?.scrollIntoView({behavior:'smooth', block:'center'}), 100); });
+$('openHistory')?.addEventListener('click', () => { closeDrawer(); showSection('settings'); openSettingsPane('hist'); setTimeout(() => $('historyList')?.scrollIntoView({behavior:'smooth', block:'center'}), 100); });
 $('openJump')?.addEventListener('click', () => { closeDrawer(); openJumpModal(); });
 
 /* ============ SETTINGS ============ */

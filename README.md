@@ -39,3 +39,7 @@ L'app usa AniList per catalogo, immagini e calendario; è quindi necessaria una 
 - Cronologia ricerche in Scopri con eliminazione delle singole voci.
 - Generi con accenti luminosi e sfondi coordinati; le categorie senza risultati vengono nascoste.
 - Traduzione facoltativa delle recensioni pubbliche AniList tramite MyMemory. Il testo viene inviato al servizio esterno solo quando si preme “Traduci”; è possibile tornare all'originale.
+
+## Aggiornamenti 7.9
+- Impostazioni a elenco con icone, categorie, descrizioni brevi, sottopagine e ricerca.
+- Profilo: foto a sinistra, nickname e pulsanti a destra.
