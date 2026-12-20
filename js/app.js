@@ -94,6 +94,19 @@ const L = {
 'set.tools':[`Tools`,`Strumenti`,`Herramientas`,`Ferramentas`,`ツール`],
 'set.data':[`Data`,`Dati`,`Datos`,`Dados`,`データ`],
 'set.about':[`Info`,`Info`,`Info`,`Info`,`情報`],
+'set.personal':[`Personalization`,`Personalizzazione`,`Personalización`,`Personalização`,`カスタマイズ`],
+'set.personal.desc':[`Language, theme and tier colors.`,`Lingua, tema e colori delle fasce.`,`Idioma, tema y colores de los niveles.`,`Idioma, tema e cores dos níveis.`,`言語、テーマ、ティアの色。`],
+'set.catalog':[`Catalog and calendar`,`Catalogo e calendario`,`Catálogo y calendario`,`Catálogo e calendário`,`カタログとカレンダー`],
+'set.catalog.desc':[`Online search, content filters and airing time zone.`,`Ricerca online, filtri dei contenuti e fuso orario delle uscite.`,`Búsqueda en línea, filtros de contenido y zona horaria.`,`Pesquisa online, filtros de conteúdo e fuso horário.`,`オンライン検索、コンテンツフィルター、放送時間帯。`],
+'set.tools2':[`Ranking tools`,`Strumenti della classifica`,`Herramientas del ranking`,`Ferramentas do ranking`,`ランキングツール`],
+'set.tools2.desc':[`Prompt, title list and change history.`,`Prompt, elenco dei titoli e cronologia delle modifiche.`,`Prompt, lista de títulos e historial de cambios.`,`Prompt, lista de títulos e histórico de alterações.`,`プロンプト、タイトル一覧、変更履歴。`],
+'set.storage':[`Data and backups`,`Dati e backup`,`Datos y copias`,`Dados e cópias`,`データとバックアップ`],
+'set.storage.desc':[`Export, restore and maintenance.`,`Esportazione, ripristino e manutenzione.`,`Exportación, restauración y mantenimiento.`,`Exportação, restauro e manutenção.`,`エクスポート、復元、メンテナンス。`],
+'set.guide':[`Guide and information`,`Guida e informazioni`,`Guía e información`,`Guia e informações`,`ガイドと情報`],
+'set.guide.desc':[`Tutorial, rules and keyboard shortcuts.`,`Tutorial, regole e scorciatoie.`,`Tutorial, reglas y atajos.`,`Tutorial, regras e atalhos.`,`チュートリアル、ルール、ショートカット。`],
+'cal.weeklabel':[`WEEK OF`,`SETTIMANA DI`,`SEMANA DEL`,`SEMANA DE`,`週`],
+'cal.filterlabel':[`SHOW`,`MOSTRA`,`MOSTRAR`,`MOSTRAR`,`表示`],
+'cal.selectday':[`Choose a day`,`Scegli un giorno`,`Elige un día`,`Escolhe um dia`,`日付を選択`],
 'lang.title':[`Language`,`Lingua`,`Idioma`,`Idioma`,`言語`],
 'lang.desc':[`Interface language. Anime titles are never translated.`,`Lingua dell’interfaccia. I titoli degli anime non vengono mai tradotti.`,`Idioma de la interfaz. Los títulos de los anime nunca se traducen.`,`Idioma da interface. Os títulos dos anime nunca são traduzidos.`,`インターフェースの言語です。アニメのタイトルは翻訳されません。`],
 'theme.title':[`Theme`,`Tema`,`Tema`,`Tema`,`テーマ`],
@@ -2008,12 +2021,11 @@ document.querySelectorAll('[data-section]').forEach(btn => {
   btn.addEventListener('click', () => showSection(btn.dataset.section));
 });
 function openSettingsPane(name) {
-  document.querySelectorAll('.settings-tab').forEach(t => t.classList.toggle('active', t.dataset.settings === name));
-  document.querySelectorAll('.settings-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === name));
+  const target = document.querySelector(`.settings-group[data-settings-group="${name}"]`);
+  if (!target) return;
+  document.querySelectorAll('.settings-group').forEach(group => { group.open = group === target; });
+  target.open = true;
 }
-document.querySelectorAll('.settings-tab').forEach(t => {
-  t.addEventListener('click', () => openSettingsPane(t.dataset.settings));
-});
 
 /* ============ TOOLS DRAWER ============ */
 function openDrawer() {
@@ -2687,7 +2699,7 @@ function discStartFeatured() {
   discFeatureTimer = setInterval(() => {
     if (document.hidden || Date.now() < discFeaturePauseUntil || currentSection !== 'discover') return;
     discShowFeatured(discFeatureIndex + 1);
-  }, 6500);
+  }, 5200);
 }
 function discRenderFeatured(items) {
   const host = $('discoverFeatured'); if (!host) return;

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e9ecf6">
-<title>Classifica Anime 7.6 — Mobile First</title>
+<title>Classifica Anime 7.7 — Mobile First</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Classifica Anime">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,21 +145,34 @@
     </section>
 
     <section id="calendarSection" class="app-section hidden">
-      <div class="cal-bar">
-        <button class="btn cal-arrow" id="calPrev" type="button" data-t-aria-label="cal.prev" aria-label="Previous week">‹</button>
-        <div class="cal-week" id="calWeekLabel"></div>
-        <button class="btn cal-arrow" id="calNext" type="button" data-t-aria-label="cal.next" aria-label="Next week">›</button>
-        <button class="btn btn-secondary cal-todaybtn" id="calToday" type="button" data-i18n="cal.today">Today</button>
-        <button class="btn cal-infobtn" id="calInfoBtn" type="button" data-t-aria-label="cal.info" aria-label="Source and notes" aria-expanded="false">ⓘ</button>
+      <div class="cal-dashboard">
+        <div class="cal-bar">
+          <div class="cal-period">
+            <span class="cal-period-kicker" data-i18n="cal.weeklabel">WEEK OF</span>
+            <div class="cal-week" id="calWeekLabel"></div>
+          </div>
+          <div class="cal-nav">
+            <button class="btn cal-arrow" id="calPrev" type="button" data-t-aria-label="cal.prev" aria-label="Previous week">‹</button>
+            <button class="btn cal-arrow" id="calNext" type="button" data-t-aria-label="cal.next" aria-label="Next week">›</button>
+            <button class="btn btn-secondary cal-todaybtn" id="calToday" type="button" data-i18n="cal.today">Today</button>
+            <button class="btn cal-infobtn" id="calInfoBtn" type="button" data-t-aria-label="cal.info" aria-label="Source and notes" aria-expanded="false">ⓘ</button>
+          </div>
+        </div>
+        <div class="cal-info-box hidden" id="calInfo"></div>
+        <div class="cal-controls-row">
+          <div class="cal-filter-label" data-i18n="cal.filterlabel">SHOW</div>
+          <div class="segmented cal-filter" style="max-width:none">
+            <button type="button" id="calAll" data-i18n="cal.all">All anime</button>
+            <button type="button" id="calMine" data-i18n="cal.mine">Only mine</button>
+          </div>
+        </div>
+        <div class="search-meta" id="calStatus" style="margin:8px 2px 10px;min-height:0"></div>
+        <div class="cal-days-panel">
+          <div class="cal-strip-heading" data-i18n="cal.selectday">Choose a day</div>
+          <div class="cal-strip" id="calStrip"></div>
+        </div>
       </div>
-      <div class="cal-info-box hidden" id="calInfo"></div>
-      <div class="segmented cal-filter" style="max-width:none">
-        <button type="button" id="calAll" data-i18n="cal.all">All anime</button>
-        <button type="button" id="calMine" data-i18n="cal.mine">Only mine</button>
-      </div>
-      <div class="search-meta" id="calStatus" style="margin:8px 2px 10px;min-height:0"></div>
-      <div class="cal-strip" id="calStrip"></div>
-      <div id="calList"></div>
+      <div id="calList" class="cal-agenda-list"></div>
     </section>
 
     <section id="profileSection" class="app-section hidden">
@@ -254,14 +267,11 @@
       <div class="settings-top">
         <button class="btn btn-quiet" id="settingsBackBtn" type="button" data-i18n="back">← Back</button>
       </div>
-      <div class="settings-tabs" role="tablist" aria-label="Settings">
-        <button class="settings-tab active" data-settings="look" type="button" data-i18n="set.look">Appearance</button>
-        <button class="settings-tab" data-settings="tools" type="button" data-i18n="set.tools">Tools</button>
-        <button class="settings-tab" data-settings="data" type="button" data-i18n="set.data">Data</button>
-        <button class="settings-tab" data-settings="about" type="button" data-i18n="set.about">Info</button>
-      </div>
+      <details class="settings-group" data-settings-group="look" open>
+        <summary class="settings-group-summary"><span class="settings-group-icon" aria-hidden="true">◈</span><span class="settings-group-copy"><strong data-i18n="set.personal"></strong><small data-i18n="set.personal.desc"></small></span><span class="settings-group-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="settings-group-body">
+          <div class="settings-pane active" data-pane="look">
 
-      <div class="settings-pane active" data-pane="look">
         <section class="settings-card">
           <h3 data-i18n="lang.title">Language</h3>
           <p data-i18n="lang.desc">Interface language. Anime titles are never translated.</p>
@@ -273,28 +283,7 @@
             <option value="ja">日本語</option>
           </select>
         </section>
-        <section class="settings-card">
-          <h3 data-i18n="country.title">Country / time zone</h3>
-          <p data-i18n="country.desc">Used to display calendar dates and airing times in the selected time zone.</p>
-          <select id="countrySelect" data-t-aria-label="country.title" aria-label="Country / time zone">
-            <option value="device" data-i18n="country.device">Use device time zone</option>
-            <option value="Europe/Rome">Italia — Roma</option>
-            <option value="Europe/London">Regno Unito — Londra</option>
-            <option value="Europe/Madrid">Spagna — Madrid</option>
-            <option value="Europe/Paris">Francia — Parigi</option>
-            <option value="Europe/Berlin">Germania — Berlino</option>
-            <option value="Europe/Lisbon">Portogallo — Lisbona</option>
-            <option value="Asia/Tokyo">Giappone — Tokyo</option>
-            <option value="Asia/Kolkata">India — Kolkata</option>
-            <option value="America/New_York">Stati Uniti — New York</option>
-            <option value="America/Los_Angeles">Stati Uniti — Los Angeles</option>
-            <option value="America/Sao_Paulo">Brasile — San Paolo</option>
-            <option value="America/Mexico_City">Messico — Città del Messico</option>
-            <option value="America/Toronto">Canada — Toronto</option>
-            <option value="Australia/Sydney">Australia — Sydney</option>
-          </select>
-        </section>
-        <section class="settings-card">
+<section class="settings-card">
           <h3 data-i18n="theme.title">Theme</h3>
           <p data-i18n="theme.desc">Light or dark. Your choice is included in the backup.</p>
           <div class="setting-row">
@@ -307,9 +296,16 @@
           <p data-i18n="colors.desc">Choose the color of each tier. The palette button in the toolbar turns color mode on/off.</p>
           <div class="tier-color-list" id="tierColorList"></div>
         </section>
-      </div>
+      
+          </div>
+        </div>
+      </details>
 
-      <div class="settings-pane" data-pane="tools">
+<details class="settings-group" data-settings-group="tools">
+        <summary class="settings-group-summary"><span class="settings-group-icon" aria-hidden="true">⌘</span><span class="settings-group-copy"><strong data-i18n="set.tools2"></strong><small data-i18n="set.tools2.desc"></small></span><span class="settings-group-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="settings-group-body">
+          <div class="settings-pane" data-pane="tools">
+
         <section class="settings-card">
           <h3 data-i18n="prompt.title">Prompt</h3>
           <p data-i18n="prompt.desc">The final part of the copied text. Fixed sections update automatically.</p>
@@ -341,7 +337,37 @@
           <p data-i18n="hist.desc">Restore a previous state (last 15 changes).</p>
           <div class="option-list" id="historyList"></div>
         </section>
+
+          </div>
+        </div>
+      </details>
+
+      <details class="settings-group" data-settings-group="catalog">
+        <summary class="settings-group-summary"><span class="settings-group-icon" aria-hidden="true">⌕</span><span class="settings-group-copy"><strong data-i18n="set.catalog"></strong><small data-i18n="set.catalog.desc"></small></span><span class="settings-group-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="settings-group-body">
+          <div class="settings-pane" data-pane="catalog">
         <section class="settings-card">
+          <h3 data-i18n="country.title">Country / time zone</h3>
+          <p data-i18n="country.desc">Used to display calendar dates and airing times in the selected time zone.</p>
+          <select id="countrySelect" data-t-aria-label="country.title" aria-label="Country / time zone">
+            <option value="device" data-i18n="country.device">Use device time zone</option>
+            <option value="Europe/Rome">Italia — Roma</option>
+            <option value="Europe/London">Regno Unito — Londra</option>
+            <option value="Europe/Madrid">Spagna — Madrid</option>
+            <option value="Europe/Paris">Francia — Parigi</option>
+            <option value="Europe/Berlin">Germania — Berlino</option>
+            <option value="Europe/Lisbon">Portogallo — Lisbona</option>
+            <option value="Asia/Tokyo">Giappone — Tokyo</option>
+            <option value="Asia/Kolkata">India — Kolkata</option>
+            <option value="America/New_York">Stati Uniti — New York</option>
+            <option value="America/Los_Angeles">Stati Uniti — Los Angeles</option>
+            <option value="America/Sao_Paulo">Brasile — San Paolo</option>
+            <option value="America/Mexico_City">Messico — Città del Messico</option>
+            <option value="America/Toronto">Canada — Toronto</option>
+            <option value="Australia/Sydney">Australia — Sydney</option>
+          </select>
+        </section>
+                <section class="settings-card">
           <h3 data-i18n="online.title">Online search</h3>
           <p data-i18n="online.desc">Free public catalog: AniList, with Tenrai as backup.</p>
           <div class="setting-row">
@@ -355,9 +381,16 @@
           </div>
           <p class="field-help" style="margin-top:8px" data-i18n="adult.desc">Off by default. When on, online results and the calendar can include adult titles and covers, marked 18+.</p>
         </section>
-      </div>
+      
+          </div>
+        </div>
+      </details>
 
-      <div class="settings-pane" data-pane="data">
+<details class="settings-group" data-settings-group="data">
+        <summary class="settings-group-summary"><span class="settings-group-icon" aria-hidden="true">▤</span><span class="settings-group-copy"><strong data-i18n="set.storage"></strong><small data-i18n="set.storage.desc"></small></span><span class="settings-group-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="settings-group-body">
+          <div class="settings-pane" data-pane="data">
+
         <section class="settings-card">
           <h3 data-i18n="backup.title">Backup</h3>
           <p data-i18n="backup.desc">Includes ranking, preferences and library. Private notes only if you select them.</p>
@@ -379,9 +412,16 @@
             <button class="btn btn-danger btn-sm" id="clearLibraryBtn" type="button" data-i18n="maint.lib">Clear library</button>
           </div>
         </section>
-      </div>
+      
+          </div>
+        </div>
+      </details>
 
-      <div class="settings-pane" data-pane="about">
+<details class="settings-group" data-settings-group="about">
+        <summary class="settings-group-summary"><span class="settings-group-icon" aria-hidden="true">ⓘ</span><span class="settings-group-copy"><strong data-i18n="set.guide"></strong><small data-i18n="set.guide.desc"></small></span><span class="settings-group-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="settings-group-body">
+          <div class="settings-pane" data-pane="about">
+
         <section class="settings-card">
           <h3 data-i18n="tut.title">Tutorial</h3>
           <p data-i18n="tut.desc">A short tour of the ranking, library, calendar, profile and backup. It only starts when you ask.</p>
@@ -400,7 +440,12 @@
           <div class="link-row"><span><strong data-i18n="sc.hold">Press and hold a title</strong> <span data-i18n="sc.move">Move</span></span><span style="color:var(--muted);font-size:.8rem" data-i18n="sc.move.d">then drag it onto a tier (with a mouse, just drag)</span></div>
           <div class="link-row"><span><strong data-i18n="sc.swipe">Swipe ↑ on a tier header</strong> <span data-i18n="sc.fold">Collapse/expand</span></span><span style="color:var(--muted);font-size:.8rem" data-i18n="sc.fold.d">works with a mouse too</span></div>
         </section>
-      </div>
+      
+          </div>
+        </div>
+      </details>
+
+
     </section>
   </div>
 

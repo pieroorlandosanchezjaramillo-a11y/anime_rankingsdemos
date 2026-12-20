@@ -1,4 +1,4 @@
-# Classifica Anime 7.6 — Mobile First
+# Classifica Anime 7.7 — Mobile First
 
 Versione web mobile-first per organizzare una classifica di anime, gestire una libreria personale, esplorare titoli, consultare il calendario delle uscite e salvare backup.
 
@@ -30,3 +30,9 @@ La prima apertura su un dominio `*.github.io` parte con archivio, classifica, pr
 ## Note tecniche
 
 L'app usa AniList per catalogo, immagini e calendario; è quindi necessaria una connessione internet per le funzioni online. Le risorse CSS e JavaScript sono relative a `index.html`: mantieni la struttura delle cartelle `css/` e `js/`.
+
+
+## Aggiornamenti 7.7
+- Carosello Scopri più rapido, con transizione più morbida.
+- Calendario riprogettato in stile agenda mobile.
+- Impostazioni riorganizzate in gruppi espandibili per argomento.
