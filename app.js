@@ -2,6 +2,15 @@
 'use strict';
 // order: en, it, es, pt, ja
 const L = {
+'settings.title':[`Settings`,`Impostazioni`,`Ajustes`,`Definições`,`設定`],
+'cal.monthprev':[`Previous month`,`Mese precedente`,`Mes anterior`,`Mês anterior`,`前の月`],
+'cal.monthnext':[`Next month`,`Mese successivo`,`Mes siguiente`,`Próximo mês`,`次の月`],
+'rev.translate':[`Translate`,`Traduci`,`Traducir`,`Traduzir`,`翻訳`],
+'rev.original':[`Show original`,`Mostra originale`,`Ver original`,`Mostrar original`,`原文を表示`],
+'rev.translating':[`Translating…`,`Traduzione in corso…`,`Traduciendo…`,`A traduzir…`,`翻訳中…`],
+'rev.translatefail':[`Translation unavailable. Try again later.`,`Traduzione non disponibile. Riprova più tardi.`,`Traducción no disponible. Inténtalo más tarde.`,`Tradução indisponível. Tenta novamente mais tarde.`,`翻訳できません。後でもう一度お試しください。`],
+'rev.autonote':[`Automatic translation; review text is sent to an external translation service.`,`Traduzione automatica: il testo della recensione viene inviato a un servizio di traduzione esterno.`,`Traducción automática: el texto de la reseña se envía a un servicio externo.`,`Tradução automática: o texto da crítica é enviado para um serviço externo.`,`自動翻訳です。レビュー本文は外部翻訳サービスに送信されます。`],
+'rev.remove':[`Remove search`,`Elimina ricerca`,`Eliminar búsqueda`,`Remover pesquisa`,`検索を削除`],
 'prof.nickname':[`Nickname`,`Nickname`,`Apodo`,`Alcunha`,`ニックネーム`],
 'prof.nickname.ph':[`Your nickname`,`Il tuo nickname`,`Tu apodo`,`A tua alcunha`,`ニックネーム`],
 'prof.avatar':[`Choose profile image`,`Scegli immagine profilo`,`Elegir imagen de perfil`,`Escolher imagem de perfil`,`プロフィール画像を選択`],
@@ -94,6 +103,19 @@ const L = {
 'set.tools':[`Tools`,`Strumenti`,`Herramientas`,`Ferramentas`,`ツール`],
 'set.data':[`Data`,`Dati`,`Datos`,`Dados`,`データ`],
 'set.about':[`Info`,`Info`,`Info`,`Info`,`情報`],
+'set.personal':[`Personalization`,`Personalizzazione`,`Personalización`,`Personalização`,`カスタマイズ`],
+'set.personal.desc':[`Language, theme and tier colors.`,`Lingua, tema e colori delle fasce.`,`Idioma, tema y colores de los niveles.`,`Idioma, tema e cores dos níveis.`,`言語、テーマ、ティアの色。`],
+'set.catalog':[`Catalog and calendar`,`Catalogo e calendario`,`Catálogo y calendario`,`Catálogo e calendário`,`カタログとカレンダー`],
+'set.catalog.desc':[`Online search, content filters and airing time zone.`,`Ricerca online, filtri dei contenuti e fuso orario delle uscite.`,`Búsqueda en línea, filtros de contenido y zona horaria.`,`Pesquisa online, filtros de conteúdo e fuso horário.`,`オンライン検索、コンテンツフィルター、放送時間帯。`],
+'set.tools2':[`Ranking tools`,`Strumenti della classifica`,`Herramientas del ranking`,`Ferramentas do ranking`,`ランキングツール`],
+'set.tools2.desc':[`Prompt, title list and change history.`,`Prompt, elenco dei titoli e cronologia delle modifiche.`,`Prompt, lista de títulos e historial de cambios.`,`Prompt, lista de títulos e histórico de alterações.`,`プロンプト、タイトル一覧、変更履歴。`],
+'set.storage':[`Data and backups`,`Dati e backup`,`Datos y copias`,`Dados e cópias`,`データとバックアップ`],
+'set.storage.desc':[`Export, restore and maintenance.`,`Esportazione, ripristino e manutenzione.`,`Exportación, restauración y mantenimiento.`,`Exportação, restauro e manutenção.`,`エクスポート、復元、メンテナンス。`],
+'set.guide':[`Guide and information`,`Guida e informazioni`,`Guía e información`,`Guia e informações`,`ガイドと情報`],
+'set.guide.desc':[`Tutorial, rules and keyboard shortcuts.`,`Tutorial, regole e scorciatoie.`,`Tutorial, reglas y atajos.`,`Tutorial, regras e atalhos.`,`チュートリアル、ルール、ショートカット。`],
+'cal.weeklabel':[`WEEK OF`,`SETTIMANA DI`,`SEMANA DEL`,`SEMANA DE`,`週`],
+'cal.filterlabel':[`SHOW`,`MOSTRA`,`MOSTRAR`,`MOSTRAR`,`表示`],
+'cal.selectday':[`Choose a day`,`Scegli un giorno`,`Elige un día`,`Escolhe um dia`,`日付を選択`],
 'lang.title':[`Language`,`Lingua`,`Idioma`,`Idioma`,`言語`],
 'lang.desc':[`Interface language. Anime titles are never translated.`,`Lingua dell’interfaccia. I titoli degli anime non vengono mai tradotti.`,`Idioma de la interfaz. Los títulos de los anime nunca se traducen.`,`Idioma da interface. Os títulos dos anime nunca são traduzidos.`,`インターフェースの言語です。アニメのタイトルは翻訳されません。`],
 'theme.title':[`Theme`,`Tema`,`Tema`,`Tema`,`テーマ`],
@@ -2008,12 +2030,11 @@ document.querySelectorAll('[data-section]').forEach(btn => {
   btn.addEventListener('click', () => showSection(btn.dataset.section));
 });
 function openSettingsPane(name) {
-  document.querySelectorAll('.settings-tab').forEach(t => t.classList.toggle('active', t.dataset.settings === name));
-  document.querySelectorAll('.settings-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === name));
+  const target = document.querySelector(`.settings-group[data-settings-group="${name}"]`);
+  if (!target) return;
+  document.querySelectorAll('.settings-group').forEach(group => { group.open = group === target; });
+  target.open = true;
 }
-document.querySelectorAll('.settings-tab').forEach(t => {
-  t.addEventListener('click', () => openSettingsPane(t.dataset.settings));
-});
 
 /* ============ TOOLS DRAWER ============ */
 function openDrawer() {
@@ -2412,7 +2433,7 @@ $('closeJump')?.addEventListener('click', () => closeOverlay('jumpOverlay'));
 const CAL_KEY = 'anime-ranking-calendar-v1';
 const CAL_TTL = 6 * 3600 * 1000;
 const CAL_QUERY = 'query($from:Int,$to:Int,$page:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage} airingSchedules(airingAt_greater:$from,airingAt_lesser:$to,sort:TIME){id airingAt episode media{id title{romaji english} format isAdult countryOfOrigin episodes coverImage{medium}}}}}';
-let calStart = null, calFilter = 'all', calStore = null, calItems = [], calToken = 0, calMsg = '', calSelectedDay = 0, pendingCalendarItem = null;
+let calStart = null, calFilter = 'all', calStore = null, calItems = [], calToken = 0, calMsg = '', calSelectedDay = 0, pendingCalendarItem = null, calMonthAnchor = null;
 function calZone() { const z = uiPrefs.calendarZone || 'device'; return z === 'device' ? undefined : z; }
 function calParts(date, includeTime = false) {
   const options = {year:'numeric', month:'2-digit', day:'2-digit'};
@@ -2471,7 +2492,8 @@ async function calLoad(force) {
   } catch (err) { if (token !== calToken) return; calMsg = cached ? t('cal.offline') : (err && err.retry ? t('net.limitwait',{n:err.retry}) : t('cal.error')); renderCalendar(); }
 }
 function openCalendar() {
-  if (!calStart) { calStart = calMonday(calDateFromEpoch(Date.now())); calSelectedDay = Math.floor((calDateFromEpoch(Date.now()) - calStart) / 86400000); }
+  if (!calStart) { const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); }
+  if (!calMonthAnchor) { const today = calDateFromEpoch(Date.now()); calMonthAnchor = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1)); }
   calLoad(false);
 }
 function calMineSet() {
@@ -2485,6 +2507,8 @@ function renderCalendar() {
   const list = $('calList'), strip = $('calStrip'); if (!list || !strip || !calStart) return;
   const loc = locTag(), dateFmt = d => d.toLocaleDateString(loc, {day:'numeric', month:'short', timeZone:'UTC'});
   $('calWeekLabel').textContent = `${dateFmt(calStart)} – ${dateFmt(calAddDays(calStart, 6))}`;
+  if (!calMonthAnchor) calMonthAnchor = new Date(Date.UTC(calStart.getUTCFullYear(), calStart.getUTCMonth(), 1));
+  const monthLabel = $('calMonthLabel'); if (monthLabel) monthLabel.textContent = calMonthAnchor.toLocaleDateString(loc, {month:'long', year:'numeric', timeZone:'UTC'});
   $('calAll')?.classList.toggle('active', calFilter === 'all'); $('calMine')?.classList.toggle('active', calFilter === 'mine');
   const mine = calMineSet(), mineName = it => [it.en, it.ro].find(n => n && mine.has(looseKey(n))) || '';
   let items = calItems.filter(it => it.fmt !== 'TV_SHORT').sort((a,b) => a.at - b.at || a.id - b.id); if (calFilter === 'mine') items = items.filter(it => mineName(it));
@@ -2547,14 +2571,16 @@ $('calendarSeasonConfirm')?.addEventListener('click', async () => {
     closeOverlay('calendarSeasonOverlay'); pendingCalendarItem = null; renderLibrary(); openEntryView(parent); showToast(t('cal.link.done',{title:parent.title}));
   } finally { btn.disabled = false; }
 });
-$('calPrev')?.addEventListener('click', () => { calStart = calAddDays(calStart || calMonday(calDateFromEpoch(Date.now())), -7); calSelectedDay = 0; calLoad(false); });
-$('calNext')?.addEventListener('click', () => { calStart = calAddDays(calStart || calMonday(calDateFromEpoch(Date.now())), 7); calSelectedDay = 0; calLoad(false); });
-$('calToday')?.addEventListener('click', () => { const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); calLoad(true); });
+$('calPrev')?.addEventListener('click', () => { calStart = calAddDays(calStart || calMonday(calDateFromEpoch(Date.now())), -7); calSelectedDay = 0; calMonthAnchor = new Date(Date.UTC(calStart.getUTCFullYear(), calStart.getUTCMonth(), 1)); calLoad(false); });
+$('calNext')?.addEventListener('click', () => { calStart = calAddDays(calStart || calMonday(calDateFromEpoch(Date.now())), 7); calSelectedDay = 0; calMonthAnchor = new Date(Date.UTC(calStart.getUTCFullYear(), calStart.getUTCMonth(), 1)); calLoad(false); });
+$('calMonthPrev')?.addEventListener('click', () => { const base = calMonthAnchor || new Date(); calMonthAnchor = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth()-1, 1)); calStart = calMonday(calMonthAnchor); calSelectedDay = 0; calLoad(false); });
+$('calMonthNext')?.addEventListener('click', () => { const base = calMonthAnchor || new Date(); calMonthAnchor = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth()+1, 1)); calStart = calMonday(calMonthAnchor); calSelectedDay = 0; calLoad(false); });
+$('calToday')?.addEventListener('click', () => { const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); calMonthAnchor = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1)); calLoad(true); });
 $('calAll')?.addEventListener('click', () => { calFilter = 'all'; renderCalendar(); });
 $('calInfoBtn')?.addEventListener('click', () => { const b = $('calInfo'); b.classList.toggle('hidden'); $('calInfoBtn').setAttribute('aria-expanded', String(!b.classList.contains('hidden'))); });
 $('calMine')?.addEventListener('click', () => { calFilter = 'mine'; renderCalendar(); });
 $('languageSelect')?.addEventListener('change', e => setLang(e.target.value));
-$('countrySelect')?.addEventListener('change', e => { uiPrefs.calendarZone = e.target.value || 'device'; savePrefs(); calStart = null; const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); if (currentSection === 'calendar') calLoad(true); });
+$('countrySelect')?.addEventListener('change', e => { uiPrefs.calendarZone = e.target.value || 'device'; savePrefs(); calStart = null; const today = calDateFromEpoch(Date.now()); calStart = calMonday(today); calSelectedDay = Math.floor((today - calStart) / 86400000); calMonthAnchor = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1)); if (currentSection === 'calendar') calLoad(true); });
 
 /* ============ DISCOVER (7.4) ============ */
 const DISC_KEY = 'anime-ranking-discover-v1';
@@ -2562,6 +2588,7 @@ const DISC_TTL = 12 * 3600 * 1000;
 const DISC_GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror', 'Mahou Shoujo', 'Mecha', 'Music', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life', 'Sports', 'Supernatural', 'Thriller'];
 const DISC_FIELDS = 'id title{romaji english} format seasonYear episodes genres isAdult averageScore popularity coverImage{large} bannerImage';
 let discOrigin = '', discMode = 'popular', discStore = null, discQueue = Promise.resolve(), discObserver = null, discToken = 0, discSearchTimer = 0;
+let discFeatureItems = [], discFeatureIndex = 0, discFeatureTimer = 0, discFeaturePauseUntil = 0;
 const discDescCache = new Map();
 const discSleep = ms => new Promise(r => setTimeout(r, ms));
 async function discLoadStore() {
@@ -2597,6 +2624,7 @@ function discOwned(it) {
 const DISC_ORIGINS = [['', 'disc.origin.all'], ['JP', 'disc.origin.JP'], ['CN', 'disc.origin.CN'], ['KR', 'disc.origin.KR'], ['TW', 'disc.origin.TW']];
 function discRecent() { try { return JSON.parse(localStorage.getItem('anime-ranking-disc-recent') || '[]').filter(x => typeof x === 'string').slice(0, 6); } catch (_) { return []; } }
 function discAddRecent(q) { try { const l = [q, ...discRecent().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6); localStorage.setItem('anime-ranking-disc-recent', JSON.stringify(l)); } catch (_) {} }
+function discRemoveRecent(q) { try { localStorage.setItem('anime-ranking-disc-recent', JSON.stringify(discRecent().filter(x => x.toLowerCase() !== String(q).toLowerCase()))); } catch (_) {} discShowRecent(); }
 async function discFetchList(mode, genre, token) {
   const sort = mode === 'trending' ? 'TRENDING_DESC' : 'POPULARITY_DESC';
   const q = `query{Page(perPage:20){media(type:ANIME,sort:[${sort}],format_not_in:[TV_SHORT,SPECIAL,MUSIC]${genre ? `,genre:${JSON.stringify(genre)}` : ''}${discAdultArg()}){${DISC_FIELDS}}}}`;
@@ -2627,18 +2655,19 @@ function discFillRow(row, list) {
   if (!list.length) { const m = document.createElement('div'); m.className = 'disc-msg'; m.textContent = t('disc.none'); row.append(m); return; }
   list.forEach((it, i) => row.append(discCard(it, i + 1)));
 }
+function discHideEmptyGenre(genre) { if (!genre) return; const block = [...document.querySelectorAll('.disc-block')].find(x => x.dataset.genre === genre); if (block) block.hidden = true; const chip = [...document.querySelectorAll('.disc-genre-chip')].find(x => x.dataset.genre === genre); if (chip) chip.hidden = true; }
 async function discLoadBlock(block) {
   if (block.dataset.loaded === '1') return; block.dataset.loaded = '1';
   const genre = block.dataset.genre, row = block.querySelector('.disc-row'), mode = discMode, token = discToken;
   const key = `${mode}|${genre || '*'}|${uiPrefs.adultEnabled === true ? 18 : 0}|${discOrigin}`;
   await discLoadStore();
   const c = discStore[key];
-  if (c && Date.now() - c.savedAt < DISC_TTL) { if (!genre) discRenderFeatured(c.items[0]); discFillRow(row, c.items); return; }
+  if (c && Date.now() - c.savedAt < DISC_TTL) { if (genre && !c.items.length) { discHideEmptyGenre(genre); return; } if (!genre) discRenderFeatured(c.items); discFillRow(row, c.items); return; }
   row.innerHTML = ''; for (let i = 0; i < 7; i++) { const sk = document.createElement('div'); sk.className = 'disc-card'; sk.setAttribute('aria-hidden', 'true'); sk.innerHTML = '<div class="disc-cv disc-skel"></div><div class="disc-skel-line"></div><div class="disc-skel-line short"></div>'; row.append(sk); }
   try {
     const items = await discFetchList(mode, genre, token);
     discStore[key] = {savedAt: Date.now(), items}; discSaveStore();
-    if (token === discToken) { if (!genre) discRenderFeatured(items[0]); discFillRow(row, items); }
+    if (token === discToken) { if (genre && !items.length) { discHideEmptyGenre(genre); return; } if (!genre) discRenderFeatured(items); discFillRow(row, items); }
   } catch (err) {
     if (token !== discToken || (err && err.stale)) { block.dataset.loaded = '0'; return; }
     if (c) { discFillRow(row, c.items); return; }
@@ -2652,34 +2681,91 @@ async function discLoadBlock(block) {
 function discRenderChips() {
   const o = $('discoverOrigin'), g = $('discoverChips');
   if (o) { o.innerHTML = ''; DISC_ORIGINS.forEach(([code, key]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip' + (discOrigin === code ? ' active' : ''); b.textContent = t(key); b.addEventListener('click', () => { if (discOrigin === code) return; discOrigin = code; renderDiscover(); if (($('discoverSearch')?.value || '').trim()) discRunSearch(); }); o.append(b); }); }
-  if (g) { g.innerHTML = ''; DISC_GENRES.forEach((name, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small'; b.textContent = name; b.addEventListener('click', () => { const el = $('discBlock' + (i + 1)); if (el) { if (($('discoverSearch')?.value || '').trim()) { $('discoverSearch').value = ''; discRunSearch(); } el.scrollIntoView({behavior: scrollBehavior(), block:'start'}); } }); g.append(b); }); }
+  if (g) { g.innerHTML = ''; DISC_GENRES.forEach((name, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small disc-genre-chip'; b.dataset.genre = name; b.style.setProperty('--genre-hue', String((i * 37 + 205) % 360)); b.textContent = name; b.addEventListener('click', () => { const el = $('discBlock' + (i + 1)); if (el && !el.hidden) { if (($('discoverSearch')?.value || '').trim()) { $('discoverSearch').value = ''; discRunSearch(); } el.scrollIntoView({behavior: scrollBehavior(), block:'start'}); } }); g.append(b); }); }
 }
-function discRenderFeatured(it) {
+function discStopFeatured() {
+  if (discFeatureTimer) clearInterval(discFeatureTimer);
+  discFeatureTimer = 0;
+}
+function discShowFeatured(index) {
+  const host = $('discoverFeatured'); if (!host || !discFeatureItems.length) return;
+  discFeatureIndex = (index + discFeatureItems.length) % discFeatureItems.length;
+  const it = discFeatureItems[discFeatureIndex];
+  const card = host.querySelector('.disc-feature');
+  if (!card) return;
+  const image = it.banner || it.cover;
+  card.style.backgroundImage = image
+    ? `linear-gradient(90deg,rgba(8,10,20,.96) 0%,rgba(8,10,20,.72) 48%,rgba(8,10,20,.12) 100%),linear-gradient(0deg,rgba(8,10,20,.72),transparent 68%),url(${JSON.stringify(image)})`
+    : 'linear-gradient(135deg,#252d42,#111827)';
+  card.classList.remove('is-changing');
+  void card.offsetWidth;
+  card.classList.add('is-changing');
+  card.querySelector('.disc-feature-title').textContent = discTitle(it);
+  card.querySelector('.disc-feature-meta').textContent = [it.year || '', FORMAT_LABELS[it.fmt] || it.fmt, it.score ? `★ ${(it.score / 10).toFixed(1)}` : '', ...(it.genres || []).slice(0,2)].filter(Boolean).join(' · ');
+  card.setAttribute('aria-label', `${discTitle(it)}. ${t('chip.create')}`);
+  card.onclick = () => { if (card.dataset.swiped === '1') { card.dataset.swiped = '0'; return; } openDiscoverDetail(discFeatureItems[discFeatureIndex]); };
+  host.querySelectorAll('.disc-feature-dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === discFeatureIndex);
+    dot.setAttribute('aria-current', i === discFeatureIndex ? 'true' : 'false');
+  });
+}
+function discStartFeatured() {
+  discStopFeatured();
+  if (discFeatureItems.length < 2 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  discFeatureTimer = setInterval(() => {
+    if (document.hidden || Date.now() < discFeaturePauseUntil || currentSection !== 'discover') return;
+    discShowFeatured(discFeatureIndex + 1);
+  }, 5200);
+}
+function discRenderFeatured(items) {
   const host = $('discoverFeatured'); if (!host) return;
+  discStopFeatured();
+  discFeatureItems = (Array.isArray(items) ? items : [items]).filter(Boolean)
+    .filter((it, i, a) => a.findIndex(x => x.id === it.id) === i).slice(0, 7);
+  discFeatureIndex = 0;
   host.innerHTML = '';
-  if (!it) { host.classList.add('hidden'); return; }
+  if (!discFeatureItems.length) { host.classList.add('hidden'); return; }
   host.classList.remove('hidden');
   const card = document.createElement('button'); card.type = 'button'; card.className = 'disc-feature';
-  const image = it.banner || it.cover;
-  if (image) card.style.backgroundImage = `linear-gradient(90deg,rgba(8,10,20,.96) 0%,rgba(8,10,20,.72) 48%,rgba(8,10,20,.12) 100%),linear-gradient(0deg,rgba(8,10,20,.65),transparent 65%),url(${JSON.stringify(image)})`;
   const copy = document.createElement('span'); copy.className = 'disc-feature-copy';
   const eyebrow = document.createElement('span'); eyebrow.className = 'disc-feature-eyebrow'; eyebrow.textContent = t('disc.all.' + (discMode === 'trending' ? 'trending' : 'popular'));
-  const title = document.createElement('strong'); title.className = 'disc-feature-title'; title.textContent = discTitle(it);
+  const title = document.createElement('strong'); title.className = 'disc-feature-title';
   const meta = document.createElement('span'); meta.className = 'disc-feature-meta';
-  meta.textContent = [it.year || '', FORMAT_LABELS[it.fmt] || it.fmt, it.score ? `★ ${(it.score / 10).toFixed(1)}` : '', ...it.genres.slice(0,2)].filter(Boolean).join(' · ');
   const action = document.createElement('span'); action.className = 'disc-feature-action'; action.textContent = t('chip.create');
   copy.append(eyebrow, title, meta, action); card.append(copy);
-  card.addEventListener('click', () => openDiscoverDetail(it)); host.append(card);
+  let featurePointerStart = null;
+  card.addEventListener('pointerdown', e => { featurePointerStart = e.clientX; }, {passive:true});
+  card.addEventListener('pointerup', e => {
+    if (featurePointerStart === null) return;
+    const dx = e.clientX - featurePointerStart; featurePointerStart = null;
+    if (Math.abs(dx) > 42) { card.dataset.swiped = '1'; discFeaturePauseUntil = Date.now() + 10000; discShowFeatured(discFeatureIndex + (dx < 0 ? 1 : -1)); }
+  }, {passive:true});
+  const controls = document.createElement('div'); controls.className = 'disc-feature-controls';
+  const prev = document.createElement('button'); prev.type = 'button'; prev.className = 'disc-feature-arrow'; prev.textContent = '‹'; prev.setAttribute('aria-label','Previous featured anime');
+  const dots = document.createElement('div'); dots.className = 'disc-feature-dots';
+  discFeatureItems.forEach((it, i) => {
+    const dot = document.createElement('button'); dot.type = 'button'; dot.className = 'disc-feature-dot';
+    dot.setAttribute('aria-label', `Show featured anime ${i + 1}`);
+    dot.addEventListener('click', e => { e.stopPropagation(); discFeaturePauseUntil = Date.now() + 10000; discShowFeatured(i); });
+    dots.append(dot);
+  });
+  const next = document.createElement('button'); next.type = 'button'; next.className = 'disc-feature-arrow'; next.textContent = '›'; next.setAttribute('aria-label','Next featured anime');
+  prev.addEventListener('click', e => { e.stopPropagation(); discFeaturePauseUntil = Date.now() + 10000; discShowFeatured(discFeatureIndex - 1); });
+  next.addEventListener('click', e => { e.stopPropagation(); discFeaturePauseUntil = Date.now() + 10000; discShowFeatured(discFeatureIndex + 1); });
+  controls.append(prev, dots, next); host.append(card, controls);
+  host.onpointerdown = () => { discFeaturePauseUntil = Date.now() + 10000; };
+  host.onfocusin = () => { discFeaturePauseUntil = Date.now() + 10000; };
+  discShowFeatured(0); discStartFeatured();
 }
 function renderDiscover() {
   const rows = $('discoverRows'); if (!rows) return;
   discToken++; rows.innerHTML = ''; discRenderChips();
-  const featured = $('discoverFeatured'); if (featured) { featured.innerHTML = ''; featured.classList.add('hidden'); }
+  const featured = $('discoverFeatured'); discStopFeatured(); discFeatureItems = []; if (featured) { featured.innerHTML = ''; featured.classList.add('hidden'); }
   $('discModePop')?.classList.toggle('active', discMode === 'popular'); $('discModeTrend')?.classList.toggle('active', discMode === 'trending');
   if (discObserver) discObserver.disconnect();
   const blocks = [];
   ['', ...DISC_GENRES].forEach(g => {
-    const block = document.createElement('section'); block.className = 'disc-block'; block.dataset.genre = g;
+    const block = document.createElement('section'); block.className = 'disc-block'; block.dataset.genre = g; block.style.setProperty('--genre-hue', String((DISC_GENRES.indexOf(g) * 37 + 205) % 360));
     const head = document.createElement('div'); head.className = 'disc-head';
     block.id = 'discBlock' + (g ? DISC_GENRES.indexOf(g) + 1 : 0);
     const h = document.createElement('h3'); h.textContent = discBlockTitle(g);
@@ -2759,12 +2845,17 @@ function openDiscoverDetail(it) {
 $('discModePop')?.addEventListener('click', () => { if (discMode === 'popular') return; discMode = 'popular'; renderDiscover(); });
 $('discModeTrend')?.addEventListener('click', () => { if (discMode === 'trending') return; discMode = 'trending'; renderDiscover(); });
 $('discoverSearch')?.addEventListener('input', () => { clearTimeout(discSearchTimer); discSearchTimer = setTimeout(discRunSearch, 450); });
-$('discClear')?.addEventListener('click', () => { $('discoverSearch').value = ''; discRunSearch(); $('discoverSearch').focus(); });
+$('discClear')?.addEventListener('click', () => { $('discoverSearch').value = ''; discRunSearch(); discShowRecent(); $('discoverSearch').focus(); });
 function discShowRecent() {
   const box = $('discoverRecent'); if (!box) return; box.innerHTML = '';
   const l = ($('discoverSearch')?.value || '').trim() ? [] : discRecent();
   box.classList.toggle('hidden', !l.length);
-  l.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small'; b.textContent = '↺ ' + q; b.addEventListener('click', () => { $('discoverSearch').value = q; discRunSearch(); discShowRecent(); }); box.append(b); });
+  l.forEach(q => {
+    const item = document.createElement('span'); item.className = 'disc-recent-item';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'disc-chip small disc-recent-query'; b.textContent = '↺ ' + q; b.addEventListener('click', () => { $('discoverSearch').value = q; discRunSearch(); discShowRecent(); });
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'disc-recent-delete'; del.textContent = '×'; del.title = t('rev.remove'); del.setAttribute('aria-label', t('rev.remove') + ': ' + q); del.addEventListener('click', e => { e.stopPropagation(); discRemoveRecent(q); });
+    item.append(b, del); box.append(item);
+  });
 }
 $('discoverSearch')?.addEventListener('focus', discShowRecent);
 $('discoverSearch')?.addEventListener('input', discShowRecent);
@@ -2782,6 +2873,25 @@ async function resolveAniListId(entry) {
   if (!entry.synopsis) entry.synopsis = cleanAniText(best.description).slice(0, 4000);
   await saveLibrary();
   return best.id;
+}
+const reviewTranslationCache = new Map();
+function splitTranslationChunks(text, max=430) {
+  const words = String(text || '').split(/(\s+)/); const chunks = []; let cur = '';
+  for (const w of words) { if (cur.length + w.length > max && cur.trim()) { chunks.push(cur); cur = ''; } cur += w; }
+  if (cur.trim()) chunks.push(cur); return chunks;
+}
+async function translateAniReview(text) {
+  const source = String(text || '').trim(); if (!source) return source;
+  const target = uiPrefs.lang || 'en', key = target + '|' + source;
+  if (reviewTranslationCache.has(key)) return reviewTranslationCache.get(key);
+  const chunks = splitTranslationChunks(source); const translated = [];
+  for (const chunk of chunks) {
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunk) + '&langpair=autodetect|' + encodeURIComponent(target);
+    const res = await fetch(url, {headers:{'Accept':'application/json'}}); if (!res.ok) throw new Error('translation');
+    const data = await res.json(); const value = data && data.responseData && data.responseData.translatedText;
+    if (!value || Number(data.responseStatus) >= 400) throw new Error('translation'); translated.push(value);
+  }
+  const result = translated.join(''); reviewTranslationCache.set(key, result); return result;
 }
 function buildPlotCard(entry) {
   const card = entryCard(t('plot.title'));
@@ -2815,10 +2925,23 @@ function buildPlotCard(entry) {
       if (!nodes.length) { const n = document.createElement('div'); n.className = 'field-help'; n.textContent = t('rev.none'); revBox.append(n); }
       nodes.forEach(r => {
         const d = document.createElement('details'); d.className = 'rev-item';
-        const s = document.createElement('summary'); s.textContent = cleanAniText(r.summary) || t('rev.untitled');
+        const originalSummary = cleanAniText(r.summary) || t('rev.untitled'), originalBody = cleanAniText(r.body).slice(0, 1800);
+        const s = document.createElement('summary'); s.textContent = originalSummary;
         const meta = document.createElement('div'); meta.className = 'rev-meta'; meta.textContent = [r.score ? `${r.score}/100` : '', r.user && r.user.name ? t('rev.by', {user:r.user.name}) : ''].filter(Boolean).join(' · ');
-        const p = document.createElement('p'); p.textContent = cleanAniText(r.body).slice(0, 1800);
-        d.append(s, meta, p); revBox.append(d);
+        const p = document.createElement('p'); p.textContent = originalBody;
+        const translate = document.createElement('button'); translate.type = 'button'; translate.className = 'btn btn-quiet btn-sm rev-translate'; translate.textContent = t('rev.translate');
+        const note = document.createElement('div'); note.className = 'field-help rev-translate-note'; note.textContent = t('rev.autonote');
+        let translated = false, translatedSummary = '', translatedBody = '';
+        translate.addEventListener('click', async () => {
+          if (translated) { s.textContent = originalSummary; p.textContent = originalBody; translated = false; translate.textContent = t('rev.translate'); return; }
+          translate.disabled = true; translate.textContent = t('rev.translating');
+          try {
+            [translatedSummary, translatedBody] = await Promise.all([translateAniReview(originalSummary), translateAniReview(originalBody)]);
+            s.textContent = translatedSummary; p.textContent = translatedBody; translated = true; translate.textContent = t('rev.original');
+          } catch (_) { translate.textContent = t('rev.translatefail'); }
+          finally { translate.disabled = false; }
+        });
+        d.append(s, meta, p, translate, note); revBox.append(d);
       });
       rb.classList.add('hidden');
     } catch (err) { msg.textContent = err && err.retry ? t('net.limitwait', {n:err.retry}) : t('disc.error'); rb.disabled = false; }
@@ -2850,7 +2973,16 @@ function syncEditorControls() {
 const _openLibraryEditorBase = openLibraryEditor;
 openLibraryEditor = function (...a) { const r = _openLibraryEditorBase.apply(this, a); syncEditorControls(); return r; };
 /* ============ INIT ============ */
-function init() {
+async function prepareGithubCleanStart() {
+  if (!location.hostname.endsWith('.github.io')) return;
+  const marker = 'anime-ranking-public-clean-76';
+  try { if (localStorage.getItem(marker) === '1') return; } catch (_) { return; }
+  [STORAGE_KEY, ORDER_KEY, PROMPT_KEY, PREFS_KEY, LIBRARY_KEY, HISTORY_KEY, META_KEY, SEARCH_CACHE_KEY, 'anime-ranking-disc-recent', 'anime-ranking-tour-seen'].forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+  try { await idbSet(LIBRARY_KEY, []); await idbSet(SEARCH_CACHE_KEY, {}); } catch (_) {}
+  try { localStorage.setItem(marker, '1'); } catch (_) {}
+}
+async function init() {
+  await prepareGithubCleanStart();
   loadUiPrefs();
   if (!uiPrefs.theme) uiPrefs.theme = 'auto';
   applyTheme(); loadHistory(); applyI18n();
@@ -2875,8 +3007,4 @@ function init() {
 }
 init();
 
-/* ============ APP (PWA) ============ */
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
-}
 

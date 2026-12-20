@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#e9ecf6">
-<title>Classifica Anime 7.7 — Mobile First</title>
+<title>Classifica Anime 7.8 — Mobile First</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Classifica Anime">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -146,31 +146,34 @@
 
     <section id="calendarSection" class="app-section hidden">
       <div class="cal-dashboard">
-        <div class="cal-bar">
-          <div class="cal-period">
-            <span class="cal-period-kicker" data-i18n="cal.weeklabel">WEEK OF</span>
-            <div class="cal-week" id="calWeekLabel"></div>
-          </div>
-          <div class="cal-nav">
-            <button class="btn cal-arrow" id="calPrev" type="button" data-t-aria-label="cal.prev" aria-label="Previous week">‹</button>
-            <button class="btn cal-arrow" id="calNext" type="button" data-t-aria-label="cal.next" aria-label="Next week">›</button>
-            <button class="btn btn-secondary cal-todaybtn" id="calToday" type="button" data-i18n="cal.today">Today</button>
-            <button class="btn cal-infobtn" id="calInfoBtn" type="button" data-t-aria-label="cal.info" aria-label="Source and notes" aria-expanded="false">ⓘ</button>
-          </div>
-        </div>
-        <div class="cal-info-box hidden" id="calInfo"></div>
-        <div class="cal-controls-row">
-          <div class="cal-filter-label" data-i18n="cal.filterlabel">SHOW</div>
+        <div class="cal-controls-row cal-top-controls">
           <div class="segmented cal-filter" style="max-width:none">
             <button type="button" id="calAll" data-i18n="cal.all">All anime</button>
             <button type="button" id="calMine" data-i18n="cal.mine">Only mine</button>
           </div>
+          <button class="btn cal-infobtn" id="calInfoBtn" type="button" data-t-aria-label="cal.info" aria-label="Source and notes" aria-expanded="false">ⓘ</button>
         </div>
-        <div class="search-meta" id="calStatus" style="margin:8px 2px 10px;min-height:0"></div>
+        <div class="cal-month-nav">
+          <button class="btn cal-month-arrow" id="calMonthPrev" type="button" data-t-aria-label="cal.monthprev" aria-label="Previous month">‹</button>
+          <strong id="calMonthLabel"></strong>
+          <button class="btn cal-month-arrow" id="calMonthNext" type="button" data-t-aria-label="cal.monthnext" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-info-box hidden" id="calInfo"></div>
         <div class="cal-days-panel">
-          <div class="cal-strip-heading" data-i18n="cal.selectday">Choose a day</div>
+          <div class="cal-days-panel-head">
+            <div class="cal-strip-heading" data-i18n="cal.selectday">Choose a day</div>
+            <div class="cal-week-controls">
+              <span class="cal-week" id="calWeekLabel"></span>
+              <div class="cal-nav">
+                <button class="btn cal-arrow" id="calPrev" type="button" data-t-aria-label="cal.prev" aria-label="Previous week">‹</button>
+                <button class="btn cal-arrow" id="calNext" type="button" data-t-aria-label="cal.next" aria-label="Next week">›</button>
+                <button class="btn btn-secondary cal-todaybtn" id="calToday" type="button" data-i18n="cal.today">Today</button>
+              </div>
+            </div>
+          </div>
           <div class="cal-strip" id="calStrip"></div>
         </div>
+        <div class="search-meta" id="calStatus" style="margin:0 2px;min-height:0"></div>
       </div>
       <div id="calList" class="cal-agenda-list"></div>
     </section>
@@ -266,6 +269,7 @@
     <section id="settingsSection" class="app-section hidden">
       <div class="settings-top">
         <button class="btn btn-quiet" id="settingsBackBtn" type="button" data-i18n="back">← Back</button>
+        <h2 data-i18n="settings.title">Settings</h2>
       </div>
       <details class="settings-group" data-settings-group="look" open>
         <summary class="settings-group-summary"><span class="settings-group-icon" aria-hidden="true">◈</span><span class="settings-group-copy"><strong data-i18n="set.personal"></strong><small data-i18n="set.personal.desc"></small></span><span class="settings-group-chevron" aria-hidden="true">⌄</span></summary>
